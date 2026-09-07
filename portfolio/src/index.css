@@ -1,80 +1,144 @@
 @import "tailwindcss";
 
-@theme {
-  /* This creates the 'bg-code-bg' class automatically */
-  --color-code-bg: #0d1117;
-  --color-code-surface: #161b22;
-  --color-code-border: #30363d;
-  --color-code-text: #f0f6fc;
-  --color-code-comment: #8b949e;
-  --color-code-string: #a5d6ff;
-  --color-code-keyword: #ff7b72;
-  --color-code-function: #d2a8ff;
-  --color-code-variable: #ffa657;
-
-  --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "Inter", sans-serif;
+/* ------------------------------------------------------------------ *
+ * Palette — near-white paper / near-black, one ink-blue accent.
+ * Semantic custom properties flip by theme; Tailwind utilities below
+ * reference them live via @theme inline so the flip is instant.
+ * ------------------------------------------------------------------ */
+:root {
+  --paper: #fcfcfc;
+  --ink: #0b0b0b;
+  --muted: #6b6b6b;
+  --hairline: #e3e3e3;
+  --faint: #f2f2f2;
+  --accent: #1b39ff;
+  color-scheme: light;
 }
- * {
-            scrollbar-width: thin;
-            scrollbar-color: #4ade80 #1a1a1a;
-        }
-        *::-webkit-scrollbar {
-            width: 8px;
-        }
-        *::-webkit-scrollbar-track {
-            background: #1a1a1a;
-        }
-        *::-webkit-scrollbar-thumb {
-            background-color: #4ade80;
-            border-radius: 4px;
-        }
-        .code-font {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #4ade80, #06d6a0, #0ea5e9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .typing-animation::after {
-            content: '|';
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-        .glitch {
-            animation: glitch 2s infinite;
-        }
-        @keyframes glitch {
-            0%, 100% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-        }
-        /* Apply Inter as the default font for the whole app */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b0b0b;
+    --ink: #f4f4f3;
+    --muted: #9b9b9b;
+    --hairline: #2f2f2f;
+    --faint: #161616;
+    --accent: #7c93ff;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0b0b0b;
+  --ink: #f4f4f3;
+  --muted: #9b9b9b;
+  --hairline: #2f2f2f;
+  --faint: #161616;
+  --accent: #7c93ff;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas,
+    monospace;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Create a utility class for code-style text */
-.code-font {
-    font-family: 'JetBrains Mono', monospace;
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
-/* Optional: Force all headings to use the clean Inter look */
-h1, h2, h3, h4 {
-    font-family: 'Inter', sans-serif;
-    letter-spacing: -0.02em;
+/* Browser surfaces themed from the palette, not left to defaults. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--hairline);
+  border: 3px solid var(--paper);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
 }
 
-/* Ensure code blocks and pre tags always use JetBrains Mono */
-pre, code {
-    font-family: 'JetBrains Mono', monospace !important;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Utilities
+ * ------------------------------------------------------------------ */
+.u-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Editorial text link: accent, faint underline that fills in on hover. */
+.u-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
+}
+.u-link:hover {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
 }
