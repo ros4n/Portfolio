@@ -1,30 +1,35 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Navbar from './Components/Navbar.jsx';
-import Hero from './Components/Pages/Hero.jsx';
-import About from './Components/Pages/About.jsx';
-import Skills from './Components/Pages/Skills.jsx';
-import Projects from './Components/Pages/Projects.jsx';
-import Contact from './Components/Pages/Contact.jsx';
-import CommandPrompt from './Components/CommandPrompt.jsx';
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Work from "./components/Work";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import { useTheme } from "./hooks/useTheme";
 
-function App() {
-    return (
-        <div className="min-h-screen bg-[#0d1117]">
-            <Navbar />
-            <main className="pt-20"> {/* Padding for fixed navbar */}
-                <Routes>
-                    <Route path="/" element={<Hero /> }/>
-                    <Route path="/about" element={<About />} />
-                    <Route path="/skills" element={<Skills />} />
-                    <Route path="/projects" element={<Projects />} />
-                    <Route path="/contact" element={<Contact />} />
-                </Routes>
-            </main>
-                
-            
-        </div>
-    );
+export default function App() {
+  const { theme, toggle } = useTheme();
+
+  return (
+    <>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-[13px] focus:text-paper"
+      >
+        Skip to content
+      </a>
+
+      <Header theme={theme} onToggleTheme={toggle} />
+
+      <main>
+        <Hero />
+        <Work />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
+
+      <Footer />
+    </>
+  );
 }
-
-export default App;
