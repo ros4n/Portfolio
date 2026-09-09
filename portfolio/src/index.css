@@ -1,53 +1,69 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Palette — near-white paper / near-black, one ink-blue accent.
- * Semantic custom properties flip by theme; Tailwind utilities below
+ * Palette. Dark is the brand default; light is a supported override.
+ * Semantic custom properties flip by theme, Tailwind utilities below
  * reference them live via @theme inline so the flip is instant.
  * ------------------------------------------------------------------ */
 :root {
-  --paper: #fcfcfc;
-  --ink: #0b0b0b;
-  --muted: #6b6b6b;
-  --hairline: #e3e3e3;
-  --faint: #f2f2f2;
-  --accent: #1b39ff;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0b0b0b;
-    --ink: #f4f4f3;
-    --muted: #9b9b9b;
-    --hairline: #2f2f2f;
-    --faint: #161616;
-    --accent: #7c93ff;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: #0b0b0b;
-  --ink: #f4f4f3;
-  --muted: #9b9b9b;
-  --hairline: #2f2f2f;
-  --faint: #161616;
-  --accent: #7c93ff;
+  --canvas: #08090d;
+  --surface: #0f1016;
+  --ink: #edeef2;
+  --muted: #9092a0;
+  --line: #22232e;
+  --faint: #14151c;
+  --accent: #6f8bff;
+  --accent-contrast: #ffffff;
   color-scheme: dark;
 }
 
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --canvas: #fcfcfd;
+    --surface: #f4f4f6;
+    --ink: #0b0b0d;
+    --muted: #5a5b66;
+    --line: #e5e5ea;
+    --faint: #f2f2f4;
+    --accent: #2b45ff;
+    --accent-contrast: #ffffff;
+    color-scheme: light;
+  }
+}
+
 :root[data-theme="light"] {
+  --canvas: #fcfcfd;
+  --surface: #f4f4f6;
+  --ink: #0b0b0d;
+  --muted: #5a5b66;
+  --line: #e5e5ea;
+  --faint: #f2f2f4;
+  --accent: #2b45ff;
+  --accent-contrast: #ffffff;
   color-scheme: light;
 }
 
+:root[data-theme="dark"] {
+  --canvas: #08090d;
+  --surface: #0f1016;
+  --ink: #edeef2;
+  --muted: #9092a0;
+  --line: #22232e;
+  --faint: #14151c;
+  --accent: #6f8bff;
+  --accent-contrast: #ffffff;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-paper: var(--paper);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-hairline: var(--hairline);
+  --color-line: var(--line);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
@@ -62,17 +78,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  min-height: 100svh;
+  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -81,18 +93,30 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Faint film grain over the whole page. Purely decorative, static. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--accent-contrast);
 }
 
 /* Browser surfaces themed from the palette, not left to defaults. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--hairline) transparent;
+  scrollbar-color: var(--line) transparent;
 }
 *::-webkit-scrollbar {
   width: 10px;
@@ -102,8 +126,8 @@ body {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: var(--hairline);
-  border: 3px solid var(--paper);
+  background-color: var(--line);
+  border: 3px solid var(--canvas);
   border-radius: 999px;
 }
 *::-webkit-scrollbar-thumb:hover {
@@ -119,12 +143,32 @@ body {
   outline: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hide the native cursor only once JS has confirmed a fine pointer and mounted
+   the custom one. Text fields keep their caret. */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [data-cursor] {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: auto;
+}
+
 /* ------------------------------------------------------------------ *
  * Utilities
  * ------------------------------------------------------------------ */
 .u-container {
   width: 100%;
-  max-width: 72rem;
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
@@ -141,4 +185,171 @@ body {
 .u-link:hover {
   text-decoration-color: var(--accent);
   text-underline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 210;
+  transform: translateY(-160%);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ *
+ * WebGL backdrop
+ * ------------------------------------------------------------------ */
+.backdrop,
+.backdrop-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.backdrop-fallback {
+  background:
+    radial-gradient(
+      60rem 60rem at 72% 12%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 40rem at 12% 88%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent 70%
+    );
+}
+.backdrop canvas {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom cursor
+ * ------------------------------------------------------------------ */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 160;
+  pointer-events: none;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid #fff;
+  transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease,
+    background-color 0.22s ease, opacity 0.22s ease;
+}
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: #fff;
+}
+.cursor-ring[data-active="true"] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cursor-ring[data-hidden="true"],
+.cursor-dot[data-hidden="true"] {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Loader
+ * ------------------------------------------------------------------ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  gap: 1.75rem;
+  padding: 2rem;
+  background: var(--canvas);
+}
+.loader__count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 16vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.loader__log {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  min-height: 5lh;
+}
+.loader__log span {
+  display: block;
+}
+.loader__log span::before {
+  content: "› ";
+  color: var(--accent);
+}
+.loader__track {
+  height: 1px;
+  width: min(78vw, 30rem);
+  background: var(--line);
+  overflow: hidden;
+}
+.loader__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--accent);
+}
+.loader__skip {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+}
+.loader__skip:hover {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ *
+ * Scroll progress
+ * ------------------------------------------------------------------ */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 190;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring,
+  .cursor-dot {
+    display: none;
+  }
 }

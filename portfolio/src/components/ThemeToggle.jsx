@@ -1,5 +1,5 @@
 const ICON = {
-  // 1.5px stroke, currentColor — one weight, matches the nav text.
+  // 1.5px stroke, currentColor, one weight, matches the nav text.
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />

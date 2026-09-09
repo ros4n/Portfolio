@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
  * Returns the id of the section currently nearest the top of the viewport.
  * Used to mark the active anchor in the header nav.
  */
-export function useScrollSpy(ids, offset = 96) {
+export function useScrollSpy(ids, offset = 140) {
   const [activeId, setActiveId] = useState(null);
 
   useEffect(() => {
