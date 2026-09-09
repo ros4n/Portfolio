@@ -48,7 +48,7 @@ Content is maintained by hand in a single data module.
 ## Brand Commitments
 
 - Name shown in full: **Roshan Poudel**. GitHub handle: **ros4n**.
-- Role: full-stack developer and Electronics and Computer Engineering student.
+- Role: full-stack developer and Computer Engineering student.
 - Voice: plain, precise, understated. No hype, no invented seniority, no filler
   ("building the future", "3 AM debugging", "quantum computing").
 - Visual direction: dark editorial by default (near-black canvas, one indigo accent),

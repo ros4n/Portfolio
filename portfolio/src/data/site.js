@@ -4,7 +4,7 @@
 export const profile = {
   name: "Roshan Poudel",
   handle: "ros4n",
-  role: "Full-stack developer and Electronics & Computer Engineering student",
+  role: "Full-stack developer and Computer Engineering student",
   // First-viewport statement: what he builds, in plain terms.
   statement: "I build full-stack web apps, end to end.",
   supporting:
@@ -21,7 +21,7 @@ export const nav = [
 ];
 
 export const about = [
-  "I'm an Electronics & Computer Engineering student who spends most of my time building web applications. I like owning a project from the database schema up to the interface, and I've done that across a handful of real apps: auth and roles, real-time updates, background jobs, vector search, OCR, and deploys.",
+  "I'm a Computer Engineering student who spends most of my time building web applications. I like owning a project from the database schema up to the interface, and I've done that across a handful of real apps: auth and roles, real-time updates, background jobs, vector search, OCR, and deploys.",
   "I'm comfortable moving between a React or Next.js front end and a Django REST or Express API, and I reach for PostgreSQL by default. Lately I've been working with row-level security, Supabase realtime, and retrieval-augmented generation on top of pgvector.",
   "I'm looking for internships or a junior full-stack role where I can keep shipping and learn from people who've done it longer.",
 ];
