@@ -5,22 +5,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Roshan Poudel — Full-stack developer</title>
+  <title>Roshan Poudel: Full-stack developer</title>
   <meta name="description"
     content="Roshan Poudel is a full-stack developer and Electronics and Computer Engineering student. Selected projects: real-time apps, OCR and AI-assisted tools, and data pipelines, built with React, Next.js, Django, and PostgreSQL." />
   <meta name="author" content="Roshan Poudel" />
   <link rel="canonical" href="https://portfolio-livid-tau-57.vercel.app/" />
 
-  <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Roshan Poudel — Full-stack developer" />
+  <meta property="og:title" content="Roshan Poudel: Full-stack developer" />
   <meta property="og:description"
-    content="Full-stack developer and ECE student. Real-time apps, OCR and AI-assisted tools, and data pipelines — React, Next.js, Django, PostgreSQL." />
+    content="Full-stack developer and ECE student. Real-time apps, OCR and AI-assisted tools, and data pipelines, built with React, Next.js, Django, PostgreSQL." />
   <meta property="og:url" content="https://portfolio-livid-tau-57.vercel.app/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Roshan Poudel — Full-stack developer" />
+  <meta name="twitter:title" content="Roshan Poudel: Full-stack developer" />
   <meta name="twitter:description"
     content="Full-stack developer and ECE student. Real-time apps, OCR and AI-assisted tools, and data pipelines." />
 
@@ -36,32 +38,44 @@
 
 <body>
   <!--
-  DIRECTION CONTRACT — Portfolio redesign (2026-09)
+  DIRECTION CONTRACT: Portfolio redesign (2026-09, interactive revision)
 
-  THESIS: A working record, not a personal brand. Refuses the old site's dark "code editor"
-  costume — no fake terminal, no macOS window chrome, no gradient text, no skill-percentage
-  bars, no invented seniority. Reads like a well-set contents page: the name, then the work.
+  THESIS: A working record that is also a small technical demonstration. The content
+  discipline stays (real repos, concrete mechanism, no invented seniority); the surface now
+  carries motion and depth so a front-end / creative-dev reader sees the craft, not just
+  reads about it. Reference lane: Brittany Chiang (information architecture) x Bruno Simon /
+  Jesse Zhou (personality, WebGL, a themed intro).
 
-  OWN-WORLD: Near-white paper (#FCFCFC) / near-black (#0B0B0B), one ink-blue accent
-  (#1B39FF light / #7C93FF dark) used only for links and active state. Archivo for oversized
-  display headings (tight tracking); Inter for prose; JetBrains Mono only for tech tags and
-  inline code. Structure is drawn with 1px hairline rules — never cards or boxes. One
-  consistent vertical rhythm, more space above a heading than below. No shadows.
+  OWN-WORLD: Dark by default (#08090D canvas / #EDEEF2 ink), one indigo accent
+  (#6F8BFF dark / #2B45FF light) for links, active nav and selection. Light is a supported
+  toggle. Archivo for oversized display (800 weight, tight tracking); JetBrains Mono for
+  metadata, nav labels and the intro log. Structure still drawn with 1px hairline rules,
+  never cards. A faint fixed film-grain over everything.
+
+  SPATIAL LAYER: A full-viewport Three.js point cloud fixed behind the content
+  (src/three/Backdrop.jsx). It drifts, parallax-tilts toward the pointer, and disperses and
+  fades on scroll past the hero. Decorative only (aria-hidden, pointer-events: none), with a
+  CSS radial-gradient fallback for reduced motion or absent WebGL.
+
+  MOTION SYSTEM: GSAP + ScrollTrigger, driven by Lenis smooth scroll synced to the GSAP
+  ticker (src/lib). Hero statement rises word by word then parallax-fades on scroll; every
+  section fades and lifts in once via <Reveal>; a top scroll-progress bar; a lerped custom
+  cursor that grows over interactive elements (fine pointers only). A once-per-session
+  build-log intro counts to 100 then wipes away. All of it is disabled under
+  prefers-reduced-motion, which restores native scroll, static backdrop and native cursor.
+
+  LAYOUT: lg+ is a two-column shell: a sticky full-height left rail (name, role, statement,
+  vertical scrollspy nav, socials, theme toggle) beside a scrolling content column (Hero,
+  then Work / About / Skills / Contact as hairline-ruled sections with a mono index and a
+  sticky heading). Below lg the rail becomes a compact fixed header with a horizontal nav.
 
   STORY: The visitor learns Roshan is a full-stack developer and ECE student who ships real
   end-to-end apps; believes it because every project links to an inspectable repo and, where
   it exists, a live deployment; acts by emailing him or opening his GitHub.
 
-  FIRST VIEWPORT: One left-aligned column. Hairline-ruled top bar: wordmark, anchor nav,
-  theme toggle. Below it an oversized 2–3 line statement of what he builds, Archivo at
-  clamp(2.4rem, 6.5vw, 5rem). One supporting line. Two underlined text links — "View work",
-  "Email me". A hairline rule closes the viewport. No image, no hero card.
-
-  FORM: Editorial index / broadsheet contents page. Chosen directly from the user's pinned
-  brief ("modern editorial minimal"); brief-pinned, so no concept roll was run. Seed key: none.
-
-  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+  CONTENT: single source of truth in src/data/site.js, unchanged and unembellished.
   -->
+
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

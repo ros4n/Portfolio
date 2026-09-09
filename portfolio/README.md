@@ -1,16 +1,53 @@
-# React + Vite
+# Roshan Poudel — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page portfolio for Roshan Poudel (`github.com/ros4n`). A dark editorial layout
+with a WebGL backdrop and GSAP scroll motion; content is a single source of truth in
+`src/data/site.js` and stays consistent with the public repositories.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** + **Vite 7**
+- **Tailwind CSS v4** (`@theme inline` design tokens in `src/index.css`)
+- **three** + **@react-three/fiber** — the decorative point-cloud backdrop, lazy-loaded
+- **GSAP** + **@gsap/react** — hero and scroll reveals
+- **Lenis** — smooth scroll, synced to the GSAP ticker
 
-## React Compiler
+All authored motion is disabled under `prefers-reduced-motion`, which restores native
+scroll, a static gradient backdrop and the native cursor.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+```bash
+npm run dev       # Vite dev server on :5173
+npm run build     # production build to dist/
+npm run preview   # serve the production build on :4173
+npm run lint      # eslint (flat config, react-hooks + react-refresh)
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Layout
+
+```
+src/
+  main.jsx                 entry
+  index.css                design tokens + base + component CSS (cursor, loader, backdrop)
+  data/site.js             single source of truth: profile, nav, projects, skills
+  App.jsx                  composition: loader, backdrop, cursor, rail + content shell
+  lib/
+    gsap.js                registers ScrollTrigger once
+    useLenis.js            smooth scroll wired into the GSAP ticker
+    useReducedMotion.js    prefers-reduced-motion tracker
+    useAnchorScroll.js     delegated #anchor handling (Lenis or native + focus)
+  three/
+    Backdrop.jsx           <Canvas> + shader point cloud (pointer / scroll reactive)
+  hooks/
+    useTheme.js            light/dark with explicit override, dark default
+    useScrollSpy.js        active-section tracking for the nav
+  components/
+    Loader, Cursor, ScrollProgress, Header, SideRail, Hero, Section, Reveal,
+    Work, About, Skills, Contact, Footer, ThemeToggle
+```
+
+## Deploy
+
+Vercel builds from this `portfolio/` subdirectory of `ros4n/Portfolio`; a push to `main`
+triggers the deploy.

@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEY = "theme";
 
+// Dark is the brand default; only an explicit `prefers-color-scheme: light`
+// (with no stored override) starts the visitor in light.
 function getSystemTheme() {
-  if (typeof window === "undefined" || !window.matchMedia) return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (typeof window === "undefined" || !window.matchMedia) return "dark";
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
 function getStored() {
@@ -38,8 +40,8 @@ export function useTheme() {
   // If the visitor never overrode, keep in sync with OS changes.
   useEffect(() => {
     if (isExplicit || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e) => setThemeState(e.matches ? "dark" : "light");
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const onChange = (e) => setThemeState(e.matches ? "light" : "dark");
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, [isExplicit]);
@@ -50,7 +52,7 @@ export function useTheme() {
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch {
-        /* private mode / blocked storage — override lasts for the session only */
+        /* private mode / blocked storage: override lasts for the session only */
       }
       return next;
     });
