@@ -1,25 +1,38 @@
 import Reveal from "./Reveal";
 
+const TINTS = {
+  canvas: "bg-canvas",
+  surface: "bg-surface",
+  accent: "bg-accent",
+};
+
 /**
- * Section shell: a hairline divider, a mono index plus a sticky heading in the
- * left rail on wide screens, content in the column on the right.
+ * Full-bleed, color-blocked section shell: a background tint spans the
+ * viewport, content is centered inside via .u-container. Replaces the old
+ * hairline/sticky-index editorial shell.
  */
-export default function Section({ id, index, title, children }) {
+export default function Section({ id, index, title, tint = "canvas", children }) {
+  const onAccent = tint === "accent";
   return (
-    <section
-      id={id}
-      className="scroll-mt-32 border-t border-line py-20 sm:py-28 lg:py-32"
-    >
-      <div className="grid gap-x-14 gap-y-9 lg:grid-cols-[9rem_minmax(0,1fr)]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
-            <span className="font-mono text-[11px] tracking-[0.1em] text-muted">{index}</span>
-            <h2 className="mt-2 font-display text-[clamp(1.6rem,3.2vw,2.3rem)] font-bold tracking-[-0.03em] text-ink">
-              {title}
-            </h2>
-          </Reveal>
-        </div>
-        <div>{children}</div>
+    <section id={id} className={`scroll-mt-24 py-20 sm:py-28 ${TINTS[tint]}`}>
+      <div className="u-container">
+        <Reveal className="mb-10 sm:mb-14">
+          <span
+            className={`font-mono text-[11px] uppercase tracking-[0.18em] ${
+              onAccent ? "text-accent-contrast/70" : "text-muted"
+            }`}
+          >
+            {index}
+          </span>
+          <h2
+            className={`mt-2 font-display text-[clamp(2rem,5vw,3.2rem)] font-bold tracking-[-0.03em] ${
+              onAccent ? "text-accent-contrast" : "text-ink"
+            }`}
+          >
+            {title}
+          </h2>
+        </Reveal>
+        <div className={onAccent ? "text-accent-contrast" : undefined}>{children}</div>
       </div>
     </section>
   );

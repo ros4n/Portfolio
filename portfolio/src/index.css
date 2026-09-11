@@ -1,57 +1,64 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Palette. Dark is the brand default; light is a supported override.
- * Semantic custom properties flip by theme, Tailwind utilities below
- * reference them live via @theme inline so the flip is instant.
+ * Palette. One locked 3-tone identity (near-black / warm cream / vivid
+ * orange) that flips between dark (brand default) and light. Semantic
+ * custom properties flip by theme, Tailwind utilities below reference
+ * them live via @theme inline so the flip is instant.
+ *
+ * --accent-contrast is deliberately the *other* theme's --ink: at this
+ * saturation, white-on-orange fails WCAG AA in both themes, but
+ * near-black-on-#FF5B1F (dark) and cream-on-#C43D12 (light) both clear
+ * it. Anything using --accent as a fill labels itself with
+ * --accent-contrast, never a hardcoded white.
  * ------------------------------------------------------------------ */
 :root {
-  --canvas: #08090d;
-  --surface: #0f1016;
-  --ink: #edeef2;
-  --muted: #9092a0;
-  --line: #22232e;
-  --faint: #14151c;
-  --accent: #6f8bff;
-  --accent-contrast: #ffffff;
+  --canvas: #120d0a;
+  --surface: #1b1410;
+  --ink: #fceedd;
+  --muted: #b8a99a;
+  --line: #2e251e;
+  --faint: #1f1712;
+  --accent: #ff5b1f;
+  --accent-contrast: #1b140d;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --canvas: #fcfcfd;
-    --surface: #f4f4f6;
-    --ink: #0b0b0d;
-    --muted: #5a5b66;
-    --line: #e5e5ea;
-    --faint: #f2f2f4;
-    --accent: #2b45ff;
-    --accent-contrast: #ffffff;
+    --canvas: #fceedd;
+    --surface: #f5e4ce;
+    --ink: #1b140d;
+    --muted: #5b4e42;
+    --line: #e8d6be;
+    --faint: #f2e1c9;
+    --accent: #c43d12;
+    --accent-contrast: #fceedd;
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
-  --canvas: #fcfcfd;
-  --surface: #f4f4f6;
-  --ink: #0b0b0d;
-  --muted: #5a5b66;
-  --line: #e5e5ea;
-  --faint: #f2f2f4;
-  --accent: #2b45ff;
-  --accent-contrast: #ffffff;
+  --canvas: #fceedd;
+  --surface: #f5e4ce;
+  --ink: #1b140d;
+  --muted: #5b4e42;
+  --line: #e8d6be;
+  --faint: #f2e1c9;
+  --accent: #c43d12;
+  --accent-contrast: #fceedd;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --canvas: #08090d;
-  --surface: #0f1016;
-  --ink: #edeef2;
-  --muted: #9092a0;
-  --line: #22232e;
-  --faint: #14151c;
-  --accent: #6f8bff;
-  --accent-contrast: #ffffff;
+  --canvas: #120d0a;
+  --surface: #1b1410;
+  --ink: #fceedd;
+  --muted: #b8a99a;
+  --line: #2e251e;
+  --faint: #1f1712;
+  --accent: #ff5b1f;
+  --accent-contrast: #1b140d;
   color-scheme: dark;
 }
 
@@ -65,9 +72,10 @@
   --color-accent: var(--accent);
   --color-accent-contrast: var(--accent-contrast);
 
-  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Instrument Sans", ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas,
     monospace;
 }
@@ -202,6 +210,92 @@ html.has-cursor select {
 }
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ *
+ * Buttons, pills and cards. One locked shape system: full-pill for
+ * every button/tag/nav element, one generous radius for every card.
+ * ------------------------------------------------------------------ */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  will-change: transform;
+}
+.btn-pill:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+.btn-pill--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+.btn-pill--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.u-card {
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+/* ------------------------------------------------------------------ *
+ * Marquee: one looping strip, aria-hidden, paired with a visually
+ * hidden static list for screen readers. Frozen under reduced motion.
+ * ------------------------------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
+
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ------------------------------------------------------------------ *

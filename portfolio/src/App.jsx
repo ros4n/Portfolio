@@ -2,14 +2,15 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import Cursor from "./components/Cursor";
 import Loader from "./components/Loader";
 import ScrollProgress from "./components/ScrollProgress";
-import Header from "./components/Header";
-import SideRail from "./components/SideRail";
+import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
 import Work from "./components/Work";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { skills } from "./data/site";
 import { useTheme } from "./hooks/useTheme";
 import { useReducedMotion } from "./lib/useReducedMotion";
 import { useLenis } from "./lib/useLenis";
@@ -27,6 +28,8 @@ function sessionSeenLoader() {
     return false;
   }
 }
+
+const marqueeItems = [...new Set(skills.flatMap((group) => group.items))];
 
 export default function App() {
   const reduced = useReducedMotion();
@@ -60,20 +63,18 @@ export default function App() {
       <a className="skip-link" href="#work">
         Skip to content
       </a>
-      <Header theme={theme} onToggleTheme={toggle} />
+      <Nav theme={theme} onToggleTheme={toggle} />
 
-      <div className="relative z-10">
-        <div className="u-container lg:grid lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-24">
-          <SideRail theme={theme} onToggleTheme={toggle} />
-          <main className="pt-24 lg:pt-0">
-            <Hero />
-            <Work />
-            <About />
-            <Skills />
-            <Contact />
-            <Footer />
-          </main>
-        </div>
+      <div className="relative z-10 pt-28">
+        <main>
+          <Hero />
+          <Marquee items={marqueeItems} />
+          <Work />
+          <About />
+          <Skills />
+          <Contact />
+          <Footer />
+        </main>
       </div>
     </>
   );
