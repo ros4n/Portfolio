@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 
-const HEADER_OFFSET = 88;
+// Matches the fixed pill Nav's height (64px) plus its top offset (16px) and
+// a little breathing room. Keep this in step with Section's `scroll-mt-*`.
+const HEADER_OFFSET = 96;
 
 /**
  * Delegated handler for in-page `#anchor` links (nav, hero CTAs, back-to-top).

@@ -3,7 +3,7 @@ import { profile } from "../data/site";
 export default function Footer() {
   return (
     <footer className="border-t border-line py-10">
-      <div className="flex flex-col gap-3 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="u-container flex flex-col gap-3 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {profile.name}. Built with React, Three.js, GSAP and
           Tailwind CSS.{" "}

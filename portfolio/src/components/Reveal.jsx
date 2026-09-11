@@ -10,7 +10,7 @@ import { useReducedMotion } from "../lib/useReducedMotion";
  * and teardown always clears the hidden state (so a missed reveal degrades to
  * plain content, never `visibility: hidden`).
  */
-export default function Reveal({ children, className, y = 22, stagger, selector }) {
+export default function Reveal({ children, className, y = 30, stagger, selector }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
 
@@ -40,8 +40,8 @@ export default function Reveal({ children, className, y = 22, stagger, selector 
       tween = gsap.to(targets, {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        ease: "power3.out",
+        duration: 0.9,
+        ease: "back.out(1.5)",
         stagger: stagger || 0,
         overwrite: "auto",
       });

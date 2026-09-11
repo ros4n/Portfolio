@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://portfolio-livid-tau-57.vercel.app/" />
 
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#08090d" />
-  <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#120d0a" />
+  <meta name="theme-color" content="#fceedd" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#120d0a" media="(prefers-color-scheme: dark)" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Roshan Poudel: Full-stack developer" />
@@ -27,51 +27,56 @@
     content="Full-stack developer and Computer Engineering student. Real-time apps, OCR and AI-assisted tools, and data pipelines." />
 
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Cpath d='M11 24V8h6.4c2.9 0 4.9 1.8 4.9 4.7 0 2.1-1.1 3.7-3 4.4L23 24h-3.4l-3.4-6.1H14V24h-3zm3-8.7h3c1.5 0 2.4-.9 2.4-2.4S19.5 10.5 18 10.5h-4v4.8z' fill='%23fcfcfc'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF5B1F'/%3E%3Cpath d='M11 24V8h6.4c2.9 0 4.9 1.8 4.9 4.7 0 2.1-1.1 3.7-3 4.4L23 24h-3.4l-3.4-6.1H14V24h-3zm3-8.7h3c1.5 0 2.4-.9 2.4-2.4S19.5 10.5 18 10.5h-4v4.8z' fill='%23120D0A'/%3E%3C/svg%3E" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
 </head>
 
 <body>
   <!--
-  DIRECTION CONTRACT: Portfolio redesign (2026-09, interactive revision)
+  DIRECTION CONTRACT: Portfolio redesign (2026-09, maximalist revision)
 
-  THESIS: A working record that is also a small technical demonstration. The content
-  discipline stays (real repos, concrete mechanism, no invented seniority); the surface now
-  carries motion and depth so a front-end / creative-dev reader sees the craft, not just
-  reads about it. Reference lane: Brittany Chiang (information architecture) x Bruno Simon /
-  Jesse Zhou (personality, WebGL, a themed intro).
+  THESIS: A working record that reads as a stunning, heavily animated technical
+  showcase, not a quiet index. The content discipline stays (real repos, concrete
+  mechanism, no invented seniority); the surface is now bold, colorful and kinetic
+  so a visitor feels the craft before they read a word. Reference lane: Aardvark
+  Book Club and Supa Dupa (chunky display type, rounded pill/card shapes, hand-drawn
+  accents, full color-blocked sections) crossed with Bruno Simon / Jesse Zhou
+  (WebGL, personality, a themed intro) for the technical layer underneath.
 
-  OWN-WORLD: Dark by default (#08090D canvas / #EDEEF2 ink), one indigo accent
-  (#6F8BFF dark / #2B45FF light) for links, active nav and selection. Light is a supported
-  toggle. Archivo for oversized display (800 weight, tight tracking); JetBrains Mono for
-  metadata, nav labels and the intro log. Structure still drawn with 1px hairline rules,
-  never cards. A faint fixed film-grain over everything.
+  OWN-WORLD: One locked 3-tone palette per theme: near-black canvas / warm cream ink
+  / vivid orange accent in dark (#120D0A / #FCEEDD / #FF5B1F), warm cream canvas /
+  near-black ink / deepened orange accent in light (#FCEEDD / #1B140D / #C43D12).
+  Light is a supported toggle, both WCAG AA. Bricolage Grotesque Variable for
+  oversized display type; Instrument Sans for body; JetBrains Mono for metadata,
+  nav labels and the intro log. One locked shape system: full-pill for every
+  button/tag/nav element, one generous rounded radius for every card. No hairline
+  editorial rules left from the old system.
 
   SPATIAL LAYER: A full-viewport Three.js point cloud fixed behind the content
-  (src/three/Backdrop.jsx). It drifts, parallax-tilts toward the pointer, and disperses and
-  fades on scroll past the hero. Decorative only (aria-hidden, pointer-events: none), with a
-  CSS radial-gradient fallback for reduced motion or absent WebGL.
+  (src/three/Backdrop.jsx), retinted to the new accent. It drifts, parallax-tilts
+  toward the pointer, blooms, and settles as the visitor scrolls section to section.
+  Decorative only (aria-hidden, pointer-events: none), with a CSS radial-gradient
+  fallback for reduced motion or absent WebGL.
 
-  MOTION SYSTEM: GSAP + ScrollTrigger, driven by Lenis smooth scroll synced to the GSAP
-  ticker (src/lib). Hero statement rises word by word then parallax-fades on scroll; every
-  section fades and lifts in once via <Reveal>; a top scroll-progress bar; a lerped custom
-  cursor that grows over interactive elements (fine pointers only). A once-per-session
-  build-log intro counts to 100 then wipes away. All of it is disabled under
-  prefers-reduced-motion, which restores native scroll, static backdrop and native cursor.
+  MOTION SYSTEM: GSAP + ScrollTrigger throughout (no second animation library),
+  driven by Lenis smooth scroll synced to the GSAP ticker (src/lib). Hero statement
+  rises word by word then parallax-fades on scroll; every section fades and lifts in
+  once via <Reveal>; the three featured projects pin and stack in a scroll-driven
+  sequence; primary CTAs are magnetic (gsap.quickTo); one kinetic marquee; a top
+  scroll-progress bar; a lerped custom cursor that grows over interactive elements
+  (fine pointers only). A once-per-session build-log intro counts to 100 then wipes
+  away. All of it is disabled under prefers-reduced-motion, which restores native
+  scroll, a static backdrop and the native cursor.
 
-  LAYOUT: lg+ is a two-column shell: a sticky full-height left rail (name, role, statement,
-  vertical scrollspy nav, socials, theme toggle) beside a scrolling content column (Hero,
-  then Work / About / Skills / Contact as hairline-ruled sections with a mono index and a
-  sticky heading). Below lg the rail becomes a compact fixed header with a horizontal nav.
+  LAYOUT: One fixed pill nav at every breakpoint (wordmark, links, theme toggle,
+  collapsing to a menu button below the width where links stop fitting one row),
+  above a single scrolling content column: Hero, then Work / About / Skills /
+  Contact as bold, color-blocked sections with no sticky rail or hairline index.
 
-  STORY: The visitor learns Roshan is a full-stack developer and Computer Engineering student who ships real
-  end-to-end apps; believes it because every project links to an inspectable repo and, where
-  it exists, a live deployment; acts by emailing him or opening his GitHub.
+  STORY: The visitor learns Roshan is a full-stack developer and Computer Engineering
+  student who ships real end-to-end apps; believes it because every project links to
+  an inspectable repo and, where it exists, a live deployment; acts by emailing him
+  or opening his GitHub.
 
   CONTENT: single source of truth in src/data/site.js, unchanged and unembellished.
   -->
