@@ -36,11 +36,7 @@ Content is maintained by hand in a single data module.
 
 - Static single-page site: hero, work, about, skills, contact, footer, with in-page anchor
   navigation and a light/dark theme toggle (dark by default).
-- Stack: React 19, Vite, Tailwind CSS v4, plus a deliberate interactive layer — `three` /
-  `@react-three/fiber` for a decorative WebGL backdrop (lazy-loaded), GSAP for hero and
-  scroll motion, and Lenis for smooth scroll. No router needed (single page).
-- Every effect degrades: `prefers-reduced-motion` restores native scroll, a static
-  backdrop and the native cursor; the backdrop also falls back to CSS if WebGL is absent.
+- Stack: React 19, Vite, Tailwind CSS v4. No WebGL or animation libraries; a single short entrance animation on the hero, disabled under `prefers-reduced-motion`.
 - No backend, no forms, no analytics.
 - All project and skill content must be consistent with the public repositories at
   github.com/ros4n and must not be embellished.
@@ -51,12 +47,7 @@ Content is maintained by hand in a single data module.
 - Role: full-stack developer and Computer Engineering student.
 - Voice: plain, precise, understated. No hype, no invented seniority, no filler
   ("building the future", "3 AM debugging", "quantum computing").
-- Visual direction: dark editorial by default (near-black canvas, one indigo accent),
-  oversized Archivo display headings, thin hairline rules, generous negative space, a
-  sticky rail beside the content column. Interactive but not decorative-for-its-own-sake:
-  a WebGL point-cloud backdrop, GSAP scroll reveals, a themed once-per-session intro, a
-  custom cursor. Light remains a first-class toggle. Reference lane: Brittany Chiang for
-  information architecture, Bruno Simon / Jesse Zhou for the interactive surface.
+- Visual direction: an engineer's notebook at night. Ink-tinted neutrals, one ember accent used rarely, serif headlines, numbered "how it works" traces for featured projects. See `DESIGN.md`.
 
 ## Evidence on Hand
 
