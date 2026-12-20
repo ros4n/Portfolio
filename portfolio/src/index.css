@@ -1,83 +1,81 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Palette. One locked 3-tone identity (near-black / warm cream / vivid
- * orange) that flips between dark (brand default) and light. Semantic
- * custom properties flip by theme, Tailwind utilities below reference
- * them live via @theme inline so the flip is instant.
- *
- * --accent-contrast is deliberately the *other* theme's --ink: at this
- * saturation, white-on-orange fails WCAG AA in both themes, but
- * near-black-on-#FF5B1F (dark) and cream-on-#C43D12 (light) both clear
- * it. Anything using --accent as a fill labels itself with
- * --accent-contrast, never a hardcoded white.
+ * Tokens. One ink-tinted neutral ramp (an engineer's notebook at night),
+ * three text roles, one ember accent used rarely. Surfaces never carry
+ * the accent; it marks links, the active nav item and selection.
  * ------------------------------------------------------------------ */
 :root {
-  --canvas: #120d0a;
-  --surface: #1b1410;
-  --ink: #fceedd;
-  --muted: #b8a99a;
-  --line: #2e251e;
-  --faint: #1f1712;
-  --accent: #ff5b1f;
-  --accent-contrast: #1b140d;
+  --canvas: #0b0d14;
+  --card: #11141c;
+  --raised: #1a1e28;
+  --ink: #eef0f5;
+  --soft: #a3a9b8;
+  --muted: #7f879b;
+  --line: rgb(238 240 245 / 0.09);
+  --accent: #ff9a52;
+  --accent-ink: #1a0d03;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --canvas: #fceedd;
-    --surface: #f5e4ce;
-    --ink: #1b140d;
-    --muted: #5b4e42;
-    --line: #e8d6be;
-    --faint: #f2e1c9;
-    --accent: #c43d12;
-    --accent-contrast: #fceedd;
+    --canvas: #f5f7fa;
+    --card: #ffffff;
+    --raised: #eceff4;
+    --ink: #111827;
+    --soft: #4b5565;
+    --muted: #667085;
+    --line: rgb(17 24 39 / 0.1);
+    --accent: #b8460d;
+    --accent-ink: #ffffff;
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
-  --canvas: #fceedd;
-  --surface: #f5e4ce;
-  --ink: #1b140d;
-  --muted: #5b4e42;
-  --line: #e8d6be;
-  --faint: #f2e1c9;
-  --accent: #c43d12;
-  --accent-contrast: #fceedd;
+  --canvas: #f5f7fa;
+  --card: #ffffff;
+  --raised: #eceff4;
+  --ink: #111827;
+  --soft: #4b5565;
+  --muted: #667085;
+  --line: rgb(17 24 39 / 0.1);
+  --accent: #b8460d;
+  --accent-ink: #ffffff;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --canvas: #120d0a;
-  --surface: #1b1410;
-  --ink: #fceedd;
-  --muted: #b8a99a;
-  --line: #2e251e;
-  --faint: #1f1712;
-  --accent: #ff5b1f;
-  --accent-contrast: #1b140d;
+  --canvas: #0b0d14;
+  --card: #11141c;
+  --raised: #1a1e28;
+  --ink: #eef0f5;
+  --soft: #a3a9b8;
+  --muted: #7f879b;
+  --line: rgb(238 240 245 / 0.09);
+  --accent: #ff9a52;
+  --accent-ink: #1a0d03;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
-  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
+  --color-soft: var(--soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-faint: var(--faint);
   --color-accent: var(--accent);
-  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-ink: var(--accent-ink);
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  --font-display: "Space Grotesk Variable", "Instrument Sans", ui-sans-serif, system-ui,
-    sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas,
-    monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ------------------------------------------------------------------ *
@@ -85,8 +83,9 @@
  * ------------------------------------------------------------------ */
 html {
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
   background: var(--canvas);
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -96,354 +95,190 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.65;
-  letter-spacing: -0.006em;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-/* Faint film grain over the whole page. Purely decorative, static. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.025;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--accent-contrast);
-}
-
-/* Browser surfaces themed from the palette, not left to defaults. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background-color: var(--line);
-  border: 3px solid var(--canvas);
-  border-radius: 999px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background-color: var(--muted);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 1px;
-}
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-/* Hide the native cursor only once JS has confirmed a fine pointer and mounted
-   the custom one. Text fields keep their caret. */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button,
-html.has-cursor [data-cursor] {
-  cursor: none;
-}
-html.has-cursor input,
-html.has-cursor textarea,
-html.has-cursor select {
-  cursor: auto;
-}
-
-/* ------------------------------------------------------------------ *
- * Utilities
- * ------------------------------------------------------------------ */
-.u-container {
-  width: 100%;
-  max-width: 82rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
-}
-
-/* Editorial text link: accent, faint underline that fills in on hover. */
-.u-link {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
-}
-.u-link:hover {
-  text-decoration-color: var(--accent);
-  text-underline-offset: 3px;
-}
-
-.skip-link {
-  position: fixed;
-  left: 1rem;
-  top: 1rem;
-  z-index: 210;
-  transform: translateY(-160%);
   border-radius: 4px;
-  background: var(--ink);
-  color: var(--canvas);
-  padding: 0.5rem 1rem;
-  font-size: 13px;
-  transition: transform 0.2s ease;
-}
-.skip-link:focus {
-  transform: translateY(0);
 }
 
-/* ------------------------------------------------------------------ *
- * Buttons, pills and cards. One locked shape system: full-pill for
- * every button/tag/nav element, one generous radius for every card.
- * ------------------------------------------------------------------ */
-.btn-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.85rem 1.6rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: -0.01em;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  transition: transform 0.25s ease, background-color 0.25s ease;
-  will-change: transform;
-}
-.btn-pill:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+/* Layout container: 1200 cap, 24 to 48 gutters. */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 3rem);
 }
 
-.btn-pill--ghost {
-  background: transparent;
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-}
-.btn-pill--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: transparent;
-}
-
-.u-card {
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--ink) 35%, transparent);
-}
-
-/* ------------------------------------------------------------------ *
- * Marquee: one looping strip, aria-hidden, paired with a visually
- * hidden static list for screen readers. Frozen under reduced motion.
- * ------------------------------------------------------------------ */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 26s linear infinite;
-}
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none;
-  }
-}
-
-.u-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ------------------------------------------------------------------ *
- * WebGL backdrop
- * ------------------------------------------------------------------ */
-.backdrop,
-.backdrop-fallback {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.backdrop-fallback {
-  background:
-    radial-gradient(
-      60rem 60rem at 72% 12%,
-      color-mix(in srgb, var(--accent) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      40rem 40rem at 12% 88%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
-      transparent 70%
-    );
-}
-.backdrop canvas {
-  display: block;
-}
-
-/* ------------------------------------------------------------------ *
- * Custom cursor
- * ------------------------------------------------------------------ */
-.cursor-ring,
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 160;
-  pointer-events: none;
-  border-radius: 999px;
-  mix-blend-mode: difference;
-  will-change: transform;
-}
-.cursor-ring {
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border: 1.5px solid #fff;
-  transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease,
-    background-color 0.22s ease, opacity 0.22s ease;
-}
-.cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  background: #fff;
-}
-.cursor-ring[data-active="true"] {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  background: rgba(255, 255, 255, 0.12);
-}
-.cursor-ring[data-hidden="true"],
-.cursor-dot[data-hidden="true"] {
-  opacity: 0;
-}
-
-/* ------------------------------------------------------------------ *
- * Loader
- * ------------------------------------------------------------------ */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-content: center;
-  gap: 1.75rem;
-  padding: 2rem;
-  background: var(--canvas);
-}
-.loader__count {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(3.5rem, 16vw, 9rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.loader__log {
+/* Small mono label: sentence case, no tracking. */
+.meta {
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 16px;
   color: var(--muted);
-  min-height: 5lh;
 }
-.loader__log span {
-  display: block;
+
+/* Text link: ink with a hairline underline that turns accent. */
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
 }
-.loader__log span::before {
-  content: "› ";
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--canvas);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-secondary:hover {
+  background: var(--raised);
+}
+
+/* Tech tags: quiet mono text, not pills. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--soft);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--raised);
+}
+
+/* Section scaffold */
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/* ------------------------------------------------------------------ *
+ * Signature: the trace. A numbered path of hops joined by a hairline.
+ * ------------------------------------------------------------------ */
+.trace {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: hop;
+  position: relative;
+}
+.trace > li {
+  counter-increment: hop;
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 12px;
+  padding-bottom: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+.trace > li:last-child {
+  padding-bottom: 0;
+}
+.trace > li::before {
+  content: counter(hop);
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+.trace > li::after {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  top: 24px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--line);
+}
+.trace > li:last-child::after {
+  display: none;
+}
+.trace > li:last-child::before {
+  border-color: var(--accent);
   color: var(--accent);
 }
-.loader__track {
-  height: 1px;
-  width: min(78vw, 30rem);
-  background: var(--line);
-  overflow: hidden;
-}
-.loader__bar {
-  height: 100%;
-  width: 100%;
-  transform-origin: left;
-  transform: scaleX(0);
-  background: var(--accent);
-}
-.loader__skip {
-  justify-self: start;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 0.25rem 0;
-}
-.loader__skip:hover {
+.trace > li:last-child {
   color: var(--ink);
 }
 
 /* ------------------------------------------------------------------ *
- * Scroll progress
+ * Hero entrance: one short fade and rise, small stagger. Nothing loops.
  * ------------------------------------------------------------------ */
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 2px;
-  z-index: 190;
-  background: var(--accent);
-  transform-origin: left;
-  transform: scaleX(0);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: rise 480ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-ring,
-  .cursor-dot {
-    display: none;
+  html {
+    scroll-behavior: auto;
+  }
+  .enter {
+    animation: none;
+  }
+  .btn:active {
+    transform: none;
   }
 }

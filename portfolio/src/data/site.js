@@ -30,6 +30,12 @@ export const about = [
 export const projects = [
   {
     name: "Sides",
+    flow: [
+      "Drag a player to another team",
+      "Write lands in Postgres",
+      "Row-level security checks who may see it",
+      "Realtime updates every viewer's board",
+    ],
     year: "2026",
     featured: true,
     tagline: "Private futsal games, organised.",
@@ -43,6 +49,13 @@ export const projects = [
   },
   {
     name: "Snappy",
+    flow: [
+      "Camera shot or PDF",
+      "OpenCV.js: perspective, deskew, contrast",
+      "RapidOCR on the server, Tesseract.js fallback",
+      "Detected fields, editable",
+      "Saved profile fills the form",
+    ],
     year: "2026",
     featured: true,
     tagline: "Scan a document, fill the form.",
@@ -56,6 +69,13 @@ export const projects = [
   },
   {
     name: "ManageAI",
+    flow: [
+      "You send a message",
+      "Gemini embeds it",
+      "pgvector cosine search over past exchanges",
+      "Matches go in as context",
+      "Groq model answers, exchange is stored",
+    ],
     year: "2026",
     featured: true,
     tagline: "A chat that remembers.",
@@ -102,6 +122,14 @@ export const projects = [
       { label: "Source", href: "https://github.com/ros4n/Todo-Using-React" },
     ],
   },
+];
+
+// What each layer of the stack is built with, and which projects use it.
+// Every entry is taken from the project descriptions above.
+export const layers = [
+  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, Bidding, Todo" },
+  { name: "API", stack: "Django REST, Express, Supabase Edge Functions", used: "Snappy, ManageAI, Bidding, Todo, Sides" },
+  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, Bidding, Snappy" },
 ];
 
 // Grouped, no ratings. Every item is backed by a project above.

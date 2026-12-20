@@ -1,53 +1,30 @@
-# Roshan Poudel — portfolio
+# Portfolio
 
-Single-page portfolio for Roshan Poudel (`github.com/ros4n`). A dark editorial layout
-with a WebGL backdrop and GSAP scroll motion; content is a single source of truth in
-`src/data/site.js` and stays consistent with the public repositories.
+Single-page portfolio for Roshan Poudel. Content lives in one module, `src/data/site.js`.
+See `PRODUCT.md` for product truth and `DESIGN.md` for the visual system.
 
 ## Stack
 
-- **React 19** + **Vite 7**
-- **Tailwind CSS v4** (`@theme inline` design tokens in `src/index.css`)
-- **three** + **@react-three/fiber** — the decorative point-cloud backdrop, lazy-loaded
-- **GSAP** + **@gsap/react** — hero and scroll reveals
-- **Lenis** — smooth scroll, synced to the GSAP ticker
-
-All authored motion is disabled under `prefers-reduced-motion`, which restores native
-scroll, a static gradient backdrop and the native cursor.
+- React 19 and Vite
+- Tailwind CSS v4 (tokens in `src/index.css`)
+- Geist, Instrument Serif and JetBrains Mono via Fontsource
+- lucide-react icons
 
 ## Scripts
 
-```bash
-npm run dev       # Vite dev server on :5173
-npm run build     # production build to dist/
-npm run preview   # serve the production build on :4173
-npm run lint      # eslint (flat config, react-hooks + react-refresh)
+```
+npm run dev      # local dev server
+npm run build    # production build to dist/
+npm run lint
 ```
 
 ## Layout
 
 ```
 src/
-  main.jsx                 entry
-  index.css                design tokens + base + component CSS (cursor, loader, backdrop)
-  data/site.js             single source of truth: profile, nav, projects, skills
-  App.jsx                  composition: loader, backdrop, cursor, rail + content shell
-  lib/
-    gsap.js                registers ScrollTrigger once
-    useLenis.js            smooth scroll wired into the GSAP ticker
-    useReducedMotion.js    prefers-reduced-motion tracker
-    useAnchorScroll.js     delegated #anchor handling (Lenis or native + focus)
-  three/
-    Backdrop.jsx           <Canvas> + shader point cloud (pointer / scroll reactive)
-  hooks/
-    useTheme.js            light/dark with explicit override, dark default
-    useScrollSpy.js        active-section tracking for the nav
-  components/
-    Loader, Cursor, ScrollProgress, Header, SideRail, Hero, Section, Reveal,
-    Work, About, Skills, Contact, Footer, ThemeToggle
+  data/site.js     profile, projects (with trace flows), skills
+  components/      Nav, Hero, Work, About, Skills, Contact, Footer, ThemeToggle
+  hooks/           useTheme, useScrollSpy
 ```
 
-## Deploy
-
-Vercel builds from this `portfolio/` subdirectory of `ros4n/Portfolio`; a push to `main`
-triggers the deploy.
+Deployed on Vercel from this directory; a push to `main` triggers the deploy.
