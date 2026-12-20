@@ -1,162 +1,94 @@
-import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger } from "../lib/gsap";
 import { projects } from "../data/site";
-import { useReducedMotion } from "../lib/useReducedMotion";
-import Section from "./Section";
-import Reveal from "./Reveal";
 
-function TechPills({ tech }) {
+function Links({ links }) {
   return (
-    <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
-      {tech.map((item) => (
-        <span key={item} className="rounded-full border border-line px-2.5 py-1">
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function ProjectLinks({ links }) {
-  return (
-    <div className="mt-5 flex gap-5">
-      {links.map((link) => (
+    <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+      {links.map((l) => (
         <a
-          key={link.href}
-          href={link.href}
+          key={l.href}
+          href={l.href}
           target="_blank"
           rel="noreferrer noopener"
-          data-cursor
-          className="inline-flex items-center gap-1 text-[13px] font-medium text-ink transition-colors hover:text-accent"
+          className="link inline-flex items-center gap-1"
         >
-          {link.label}
-          <ArrowUpRight size={13} strokeWidth={2} />
+          {l.label}
+          <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
         </a>
       ))}
     </div>
   );
 }
 
-function FeaturedCard({ project, n }) {
+function Featured({ p, n }) {
   return (
-    <article className="featured-card u-card flex min-h-[420px] flex-col justify-between p-8 sm:p-10">
-      <div className="flex items-baseline justify-between">
-        <span className="font-mono text-[12px] text-muted">{n}</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-          Featured &middot; {project.year}
-        </span>
-      </div>
+    <article className="grid gap-10 border-t border-line py-12 first:border-t-0 lg:grid-cols-[1fr_380px] lg:gap-16">
       <div>
-        <h3 className="font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
-          {project.name}
+        <p className="meta">{String(n).padStart(2, "0")} · {p.year}</p>
+        <h3 className="mt-3 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em]">
+          {p.name}
         </h3>
-        <p className="mt-2 text-lg text-ink">{project.tagline}</p>
-        <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
-          {project.description}
-        </p>
-        <TechPills tech={project.tech} />
-        <ProjectLinks links={project.links} />
+        <p className="mt-2 text-[18px] leading-[28px] text-soft">{p.tagline}</p>
+        <p className="mt-6 max-w-[60ch] text-[15px] leading-[24px] text-soft">{p.description}</p>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+          {p.tech.map((t) => (
+            <li key={t} className="tag">{t}</li>
+          ))}
+        </ul>
+        <div className="mt-8">
+          <Links links={p.links} />
+        </div>
       </div>
+
+      <aside aria-label={`How ${p.name} works`} className="self-start rounded-2xl border border-line bg-card p-6">
+        <p className="meta mb-5">How it works</p>
+        <ol className="trace">
+          {p.flow.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </aside>
     </article>
   );
 }
 
-function FeaturedStack({ items }) {
-  const stackRef = useRef(null);
-  const reduced = useReducedMotion();
-
-  useGSAP(
-    () => {
-      if (reduced) return;
-      const cards = gsap.utils.toArray(".featured-card", stackRef.current);
-      if (cards.length < 2) return;
-
-      gsap.set(cards, { autoAlpha: 0, y: 40 });
-      ScrollTrigger.create({
-        trigger: stackRef.current,
-        start: "top 80%",
-        once: true,
-        onEnter: () =>
-          gsap.to(cards, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: "power3.out",
-          }),
-      });
-
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top top+=88",
-          end: next ? () => `+=${next.offsetHeight}` : "+=45%",
-          pin: true,
-          pinSpacing: !next,
-          scrub: true,
-          onUpdate: (self) => {
-            if (!next) return;
-            gsap.set(card, {
-              scale: gsap.utils.interpolate(1, 0.92, self.progress),
-              autoAlpha: gsap.utils.interpolate(1, 0.55, self.progress),
-            });
-          },
-        });
-      });
-
-      ScrollTrigger.refresh();
-    },
-    { scope: stackRef, dependencies: [reduced] }
-  );
-
+function Compact({ p, n }) {
   return (
-    <div ref={stackRef} className="relative">
-      {items.map((project, i) => (
-        <FeaturedCard key={project.name} project={project} n={String(i + 1).padStart(2, "0")} />
-      ))}
-    </div>
-  );
-}
-
-function ProjectCard({ project, n }) {
-  return (
-    <article className="u-card p-7">
-      <div className="flex items-baseline justify-between">
-        <span className="font-mono text-[11px] text-muted">{n}</span>
-        <span className="font-mono text-[11px] text-muted">{project.year}</span>
+    <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[64px_220px_1fr] md:gap-8">
+      <p className="meta md:pt-1">{String(n).padStart(2, "0")}</p>
+      <div>
+        <h3 className="text-[18px] font-medium">{p.name}</h3>
+        <p className="mt-1 text-[14px] leading-[20px] text-muted">{p.tagline}</p>
       </div>
-      <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-ink">
-        {project.name}
-      </h3>
-      <p className="mt-2 text-[14px] text-ink">{project.tagline}</p>
-      <p className="mt-2 max-w-[60ch] text-[13.5px] leading-relaxed text-muted">
-        {project.description}
-      </p>
-      <TechPills tech={project.tech} />
-      <ProjectLinks links={project.links} />
+      <div>
+        <p className="max-w-[60ch] text-[15px] leading-[24px] text-soft">{p.description}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+          {p.tech.map((t) => (
+            <li key={t} className="tag">{t}</li>
+          ))}
+        </ul>
+        <div className="mt-5">
+          <Links links={p.links} />
+        </div>
+      </div>
     </article>
   );
 }
 
 export default function Work() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
   return (
-    <Section id="work" index="01" title="Work">
-      <FeaturedStack items={featured} />
-      <Reveal stagger={0.08} className="mt-8 grid gap-5 sm:grid-cols-2">
-        {rest.map((project, i) => (
-          <ProjectCard
-            key={project.name}
-            project={project}
-            n={String(featured.length + i + 1).padStart(2, "0")}
-          />
-        ))}
-      </Reveal>
-    </Section>
+    <section id="work" className="section">
+      <div className="wrap">
+        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.02em]">
+            Selected work
+          </h2>
+          <p className="meta">{projects.length} repositories, all open to inspect</p>
+        </div>
+        {projects.map((p, i) =>
+          p.featured ? <Featured key={p.name} p={p} n={i + 1} /> : <Compact key={p.name} p={p} n={i + 1} />
+        )}
+      </div>
+    </section>
   );
 }

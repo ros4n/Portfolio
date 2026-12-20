@@ -1,24 +1,18 @@
 import { about } from "../data/site";
-import Section from "./Section";
-import Reveal from "./Reveal";
 
 export default function About() {
-  const [lead, ...rest] = about;
-
   return (
-    <Section id="about" index="02" title="About" tint="surface">
-      <Reveal stagger={0.12} className="space-y-6">
-        <p className="max-w-[42ch] font-display text-2xl font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-3xl">
-          {lead}
-        </p>
-        <div className="max-w-[62ch] space-y-5 text-[15px] leading-relaxed text-muted sm:text-base">
-          {rest.map((paragraph, i) => (
-            <p key={i} className={i === rest.length - 1 ? "text-ink" : undefined}>
-              {paragraph}
-            </p>
+    <section id="about" className="section">
+      <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.02em]">
+          About
+        </h2>
+        <div className="max-w-[60ch] space-y-5 text-[17px] leading-[28px] text-soft">
+          {about.map((para) => (
+            <p key={para}>{para}</p>
           ))}
         </div>
-      </Reveal>
-    </Section>
+      </div>
+    </section>
   );
 }

@@ -1,42 +1,26 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data/site";
-import Section from "./Section";
-import Reveal from "./Reveal";
-import { useMagnetic } from "../hooks/useMagnetic";
 
 export default function Contact() {
-  const githubLabel = profile.github.replace(/^https?:\/\//, "");
-  const emailRef = useMagnetic(0.25, 20);
-
   return (
-    <Section id="contact" index="04" title="Let's talk" tint="accent">
-      <Reveal stagger={0.12}>
-        <p className="max-w-[52ch] text-[15px] leading-relaxed text-accent-contrast/85 sm:text-lg">
-          I&rsquo;m open to internships and junior full-stack roles, and happy to talk about
-          any of the projects above. The fastest way to reach me is email.
+    <section id="contact" className="section">
+      <div className="wrap">
+        <h2 className="max-w-[18ch] font-serif text-[clamp(2.5rem,6vw,4.5rem)] font-normal leading-[1.05] tracking-[-0.03em]">
+          Open to internships and junior full-stack roles
+        </h2>
+        <p className="mt-6 max-w-[48ch] text-[18px] leading-[28px] text-soft">
+          Happy to talk about any of the projects above. Email is the fastest way to reach me.
         </p>
-
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            ref={emailRef}
-            href={`mailto:${profile.email}`}
-            data-cursor
-            className="inline-flex items-center gap-2 rounded-full bg-accent-contrast px-7 py-4 font-display text-xl font-bold tracking-[-0.01em] text-accent transition-transform sm:text-2xl"
-          >
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={`mailto:${profile.email}`} className="btn btn-primary">
             {profile.email}
           </a>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer noopener"
-            data-cursor
-            className="inline-flex items-center gap-1 rounded-full border border-accent-contrast/30 px-5 py-3 text-[14px] text-accent-contrast transition-colors hover:border-accent-contrast"
-          >
-            {githubLabel}
-            <ArrowUpRight size={14} strokeWidth={2} />
+          <a href={profile.github} target="_blank" rel="noreferrer noopener" className="btn btn-secondary">
+            GitHub
+            <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
-      </Reveal>
-    </Section>
+      </div>
+    </section>
   );
 }
