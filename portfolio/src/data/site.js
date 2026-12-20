@@ -87,6 +87,25 @@ export const projects = [
     ],
   },
   {
+    name: "FolderPal",
+    year: "2026",
+    featured: true,
+    flow: [
+      "Start a named work session on watched folders",
+      "File creates, edits, renames and deletes are recorded",
+      "Folder contracts flag rule violations",
+      "Delivery gate proposes renames and quarantine moves",
+      "Export a signed PDF with a hash manifest",
+    ],
+    tagline: "See what changed, and prove it.",
+    description:
+      "A Windows desktop app that records file changes during a work session and checks watched folders against rules you define: filename patterns, allowed extensions, size, folder depth, duplicate content. Live monitoring uses the NTFS USN change journal and falls back to the standard filesystem watcher. Sessions can be rolled back from a snapshot, and a finished session exports as a PDF with a companion manifest of file hashes and an Ed25519 signature.",
+    tech: ["Rust", "Tauri", "Svelte", "TypeScript", "SQLite", "NTFS USN journal"],
+    links: [
+      { label: "Source", href: "https://github.com/ros4n/FolderPal" },
+    ],
+  },
+  {
     name: "Real-Time Bidding System",
     year: "2026",
     featured: false,
@@ -134,19 +153,20 @@ export const layers = [
 
 // Grouped, no ratings. Every item is backed by a project above.
 export const skills = [
-  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "SQL"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Rust", "SQL"] },
   {
     group: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Vite", "Radix UI", "PWA / service workers"],
+    items: ["React", "Next.js", "Svelte", "Tailwind CSS", "Vite", "Radix UI", "PWA / service workers"],
   },
   {
     group: "Backend",
-    items: ["Django REST Framework", "Node.js", "Express", "REST APIs", "JWT auth"],
+    items: ["Django REST Framework", "Node.js", "Express", "REST APIs", "JWT auth", "Tauri desktop apps"],
   },
   {
     group: "Data & AI",
     items: [
       "PostgreSQL",
+      "SQLite",
       "pgvector",
       "Supabase",
       "RAG / vector search",
