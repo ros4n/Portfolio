@@ -86,6 +86,7 @@ html {
   background: var(--canvas);
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  scroll-padding-bottom: 88px;
 }
 
 body {
@@ -175,17 +176,6 @@ body {
   background: var(--raised);
 }
 
-/* Tech tags: quiet mono text, not pills. */
-.tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--soft);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--raised);
-}
-
 /* Section scaffold */
 .section {
   border-top: 1px solid var(--line);
@@ -253,6 +243,403 @@ body {
   color: var(--ink);
 }
 
+/* Beside a wide capture the trace lies flat: hops run left to right. */
+@media (min-width: 1024px) {
+  .trace-row {
+    display: grid;
+    grid-template-columns: repeat(var(--hops), 1fr);
+    column-gap: 24px;
+  }
+  .trace-row > li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    row-gap: 16px;
+    padding-bottom: 0;
+  }
+  .trace-row > li::before {
+    margin-top: 0;
+  }
+  .trace-row > li::after {
+    left: 28px;
+    right: -24px;
+    top: 13.5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Captures of the running apps.
+ * ------------------------------------------------------------------ */
+.shots-phones {
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 40px);
+  aspect-ratio: 1440 / 860;
+  padding: clamp(20px, 4vw, 40px) 24px 0;
+  background: #d9e6df;
+}
+.shots-phones img {
+  display: block;
+  height: auto;
+  width: min(42%, 232px);
+  align-self: flex-start;
+  border-radius: 20px;
+  border: 5px solid #1c1a17;
+}
+
+/* ------------------------------------------------------------------ *
+ * Layers of the site: the switch, and the API and data views.
+ * ------------------------------------------------------------------ */
+.layer-switch {
+  position: fixed;
+  z-index: 40;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--canvas));
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14px;
+  white-space: nowrap;
+  view-transition-name: layer-switch;
+}
+.layer-switch button {
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  color: var(--soft);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+.layer-switch button:hover {
+  color: var(--ink);
+}
+.layer-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.site-nav {
+  view-transition-name: site-nav;
+}
+@keyframes sink-out { to { transform: translateY(-12vh); opacity: 0; } }
+@keyframes sink-in { from { transform: translateY(24vh); opacity: 0; } }
+@keyframes climb-out { to { transform: translateY(12vh); opacity: 0; } }
+@keyframes climb-in { from { transform: translateY(-24vh); opacity: 0; } }
+::view-transition-old(root) { animation: sink-out 220ms var(--ease-out) both; }
+::view-transition-new(root) { animation: sink-in 480ms var(--ease-out) both; }
+[data-travel="up"]::view-transition-old(root) { animation-name: climb-out; }
+[data-travel="up"]::view-transition-new(root) { animation-name: climb-in; }
+
+.view {
+  min-height: calc(100svh - 4rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.view-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.view-lead {
+  margin-top: 16px;
+  max-width: 56ch;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--soft);
+}
+.small-btn {
+  flex: none;
+  min-height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out);
+}
+.small-btn:hover,
+.small-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.endpoints {
+  display: grid;
+  align-content: start;
+}
+.endpoints button {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out);
+}
+.endpoints button:hover {
+  color: var(--ink);
+}
+.endpoints button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.json {
+  margin-top: 12px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 24px;
+}
+.editor {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, var(--card));
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 26px;
+}
+.rows {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 24px;
+}
+.rows th,
+.rows td {
+  padding: 10px 24px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.rows th {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Working miniatures of the projects. Sides keeps its own paper and blue.
+ * ------------------------------------------------------------------ */
+.demo {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.demo-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+.field {
+  width: 100%;
+  height: 48px;
+  padding-inline: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, var(--card));
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+}
+.try {
+  min-height: 32px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out);
+}
+.try:hover,
+.try[aria-pressed="true"] {
+  color: var(--ink);
+}
+.memory {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--muted);
+  transition: color 240ms var(--ease-out);
+}
+.memory-score {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-bar {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--muted);
+  transform-origin: left;
+  transition: transform 480ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+.memory[data-hit="true"] {
+  color: var(--ink);
+}
+.memory[data-hit="true"] .memory-score {
+  color: var(--accent);
+}
+.memory[data-hit="true"] .memory-bar {
+  background: var(--accent);
+}
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--soft);
+}
+.rule svg {
+  flex: none;
+}
+.rule[data-ok="false"] {
+  color: var(--ink);
+}
+.rule[data-ok="false"] svg {
+  color: var(--accent);
+}
+
+.sides-demo {
+  color-scheme: light;
+  --paper: #ece5d3;
+  --slip: #f7f2e6;
+  --rule: #c4b89a;
+  --print: #1d1a14;
+  --blue: #2d35d6;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--print);
+}
+.sides-demo .demo-label {
+  color: #554d3e;
+}
+.sides-demo :focus-visible {
+  outline-color: var(--blue);
+}
+.team {
+  min-height: 236px;
+  border: 1px solid var(--rule);
+}
+.team-head {
+  padding: 6px 10px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.slip {
+  display: block;
+  width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  background: var(--slip);
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+}
+.slip-live {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: border-color 150ms var(--ease-out);
+}
+.slip-live:hover {
+  border-color: var(--blue);
+}
+.slip-live:active {
+  cursor: grabbing;
+}
+.slip-in {
+  animation: rise 320ms var(--ease-out) both;
+}
+.no-game {
+  display: grid;
+  place-items: center;
+  min-height: 236px;
+  border: 1px dashed var(--rule);
+  font-size: 15px;
+}
+.sides-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.sides-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+
+/* ------------------------------------------------------------------ *
+ * The hero drawing. Hairline reads these; its one highlight is the accent.
+ * ------------------------------------------------------------------ */
+.layers-figure {
+  --hairline-plate: var(--canvas);
+  --hairline-hi: var(--accent);
+  --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--canvas));
+  --hairline-mid: color-mix(in srgb, var(--ink) 32%, var(--canvas));
+  --hairline-lo: color-mix(in srgb, var(--ink) 18%, var(--canvas));
+  --hairline-stroke: 1.1;
+}
+.layer-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out);
+}
+.layer-name {
+  font-weight: 500;
+}
+.layer-row[aria-pressed="true"] {
+  color: var(--ink);
+}
+.layer-row[aria-pressed="true"] .layer-name {
+  color: var(--accent);
+}
+
 /* ------------------------------------------------------------------ *
  * Hero entrance: one short fade and rise, small stagger. Nothing loops.
  * ------------------------------------------------------------------ */
@@ -275,8 +662,12 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .enter {
+  .enter,
+  .slip-in {
     animation: none;
+  }
+  .memory-bar {
+    transition: none;
   }
   .btn:active {
     transform: none;

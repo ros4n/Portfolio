@@ -6,9 +6,10 @@ export const profile = {
   handle: "ros4n",
   role: "Full-stack developer and Computer Engineering student",
   // First-viewport statement: what he builds, in plain terms.
-  statement: "I build full-stack web apps, end to end.",
+  statement: "I build web apps from the database up",
   supporting:
-    "React and Next.js front ends, Django and Node back ends, PostgreSQL underneath. Most of my recent work is real-time features, AI-assisted tooling, and data pipelines, and every project below is a repository you can open and run.",
+    "I'm Roshan, a full-stack developer and Computer Engineering student looking for an internship or junior role. I work mostly in React, Django and PostgreSQL, and the code for every project here is public.",
+  lookingFor: "An internship or junior full-stack role",
   email: "roshanp2196@gmail.com",
   github: "https://github.com/ros4n",
 };
@@ -36,12 +37,12 @@ export const projects = [
       "Row-level security checks who may see it",
       "Realtime updates every viewer's board",
     ],
-    year: "2026",
     featured: true,
     tagline: "Private futsal games, organised.",
     description:
-      "Invite-only pickup games with live team shuffling: drag players between teams on a board that updates in real time for everyone watching. Games are private at the database level (people who aren't on the list can't see, find, or open them), enforced with PostgreSQL row-level security, not just the UI. Adds a friend network and web-push reminders for invites, roster changes, and kickoff.",
+      "Pickup games you can only see if you're invited, enforced by PostgreSQL row-level security rather than the UI. Organisers drag players between teams and everyone watching sees the board move. Push notifications cover invites, roster changes and kickoff.",
     tech: ["Next.js 16", "TypeScript", "Supabase", "Postgres RLS", "Realtime", "Web Push", "Tailwind"],
+    demo: "sides",
     links: [
       { label: "Live", href: "https://sides-rho.vercel.app" },
       { label: "Source", href: "https://github.com/ros4n/Sides" },
@@ -56,12 +57,15 @@ export const projects = [
       "Detected fields, editable",
       "Saved profile fills the form",
     ],
-    year: "2026",
     featured: true,
     tagline: "Scan a document, fill the form.",
     description:
-      "Capture a document from the camera or upload a PDF, clean it up on device (OpenCV.js perspective correction, deskew, contrast), then extract text with server-side OCR (RapidOCR on ONNX Runtime) with an on-device Tesseract.js fallback. Detected fields are editable, and a saved profile auto-fills forms via semantic field matching. Installable PWA.",
+      "Photograph a form or upload a PDF, and Snappy straightens it, reads the text and fills the fields from your saved profile. Clean-up runs on the device, and OCR falls back to the device when the server is unavailable.",
     tech: ["React 19", "TypeScript", "Django REST", "RapidOCR", "OpenCV.js", "PDF.js", "PostgreSQL"],
+    shots: [
+      { src: "/work/snappy-scan.webp", width: 640, height: 1376, alt: "Snappy's scan screen, with camera, image and PDF options" },
+      { src: "/work/snappy-form.webp", width: 640, height: 1376, alt: "A scanned membership form in Snappy, ready to extract text or fill" },
+    ],
     links: [
       { label: "Live", href: "https://documentai-frontend-orpin.vercel.app" },
       { label: "Source", href: "https://github.com/ros4n/DocumentAI" },
@@ -76,19 +80,18 @@ export const projects = [
       "Matches go in as context",
       "Groq model answers, exchange is stored",
     ],
-    year: "2026",
     featured: true,
     tagline: "A chat that remembers.",
     description:
-      "Every exchange is embedded and stored in PostgreSQL with pgvector, then retrieved by cosine similarity and fed back as context before the next answer: retrieval-augmented generation over your own history. Switches between Llama 3.3 70B, Mixtral, and Gemma via Groq, uses Gemini for embeddings, and generates study flashcards and PDF exports from saved memories.",
+      "Every exchange is embedded and stored in Postgres, so the next answer can draw on anything you said before. You can switch between Llama, Mixtral and Gemma models, and turn saved memories into flashcards or a PDF.",
     tech: ["React", "Django REST", "Postgres + pgvector", "Groq", "Gemini", "RAG"],
+    demo: "memory",
     links: [
       { label: "Source", href: "https://github.com/ros4n/ManageAI" },
     ],
   },
   {
     name: "FolderPal",
-    year: "2026",
     featured: true,
     flow: [
       "Start a named work session on watched folders",
@@ -99,27 +102,26 @@ export const projects = [
     ],
     tagline: "See what changed, and prove it.",
     description:
-      "A Windows desktop app that records file changes during a work session and checks watched folders against rules you define: filename patterns, allowed extensions, size, folder depth, duplicate content. Live monitoring uses the NTFS USN change journal and falls back to the standard filesystem watcher. Sessions can be rolled back from a snapshot, and a finished session exports as a PDF with a companion manifest of file hashes and an Ed25519 signature.",
+      "A Windows app that records file changes during a work session and checks folders against rules you set for names, types, size and duplicates. A session can be rolled back from a snapshot or exported as a signed report.",
     tech: ["Rust", "Tauri", "Svelte", "TypeScript", "SQLite", "NTFS USN journal"],
+    demo: "folder",
     links: [
       { label: "Source", href: "https://github.com/ros4n/FolderPal" },
     ],
   },
   {
-    name: "Real-Time Bidding System",
-    year: "2026",
+    name: "LiveBid",
     featured: false,
-    tagline: "Auctions with accounts and roles.",
+    tagline: "Live auctions, built with Prashant Kafle.",
     description:
-      "An auction platform with JWT authentication and role-based access: a React front end over an Express 5 API backed by PostgreSQL, with bcrypt-hashed credentials and role middleware separating what bidders and sellers can do.",
-    tech: ["React 19", "Vite", "Express 5", "PostgreSQL", "JWT"],
+      "Each auction has its own WebSocket room, so a new bid reaches everyone watching. The server locks the auction row while it checks a bid against the current price, the clock and the bidder's balance.",
+    tech: ["React 19", "Django REST", "Django Channels", "SQLAlchemy Core", "PostgreSQL"],
     links: [
-      { label: "Source", href: "https://github.com/ros4n/Real-Time-Bidding-System" },
+      { label: "Source", href: "https://github.com/ros4n/LiveBid" },
     ],
   },
   {
     name: "Airline Delay Data Pipeline",
-    year: "2026",
     featured: false,
     tagline: "ETL and analysis on US flight delays.",
     description:
@@ -131,7 +133,6 @@ export const projects = [
   },
   {
     name: "Todo App",
-    year: "2026",
     featured: false,
     tagline: "Full-stack task manager.",
     description:
@@ -143,15 +144,24 @@ export const projects = [
   },
 ];
 
+// One LiveBid bid, down the stack and back. `layer` indexes `layers` below.
+export const journey = [
+  { layer: 0, text: "Someone places a bid" },
+  { layer: 1, text: "The auction's WebSocket room checks who is bidding" },
+  { layer: 2, text: "Postgres locks the auction row and records the bid" },
+  { layer: 1, text: "The room broadcasts the new price" },
+  { layer: 0, text: "Everyone watching sees it" },
+];
+
 // What each layer of the stack is built with, and which projects use it.
 // Every entry is taken from the project descriptions above.
 export const layers = [
-  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, Bidding, Todo" },
-  { name: "API", stack: "Django REST, Express, Supabase Edge Functions", used: "Snappy, ManageAI, Bidding, Todo, Sides" },
-  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, Bidding, Snappy" },
+  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, LiveBid and Todo" },
+  { name: "API", stack: "Django REST, Channels, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo and Sides" },
+  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, LiveBid and Snappy" },
 ];
 
-// Grouped, no ratings. Every item is backed by a project above.
+// Grouped, no ratings.
 export const skills = [
   { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Rust", "SQL"] },
   {
@@ -160,7 +170,7 @@ export const skills = [
   },
   {
     group: "Backend",
-    items: ["Django REST Framework", "Node.js", "Express", "REST APIs", "JWT auth", "Tauri desktop apps"],
+    items: ["Django REST Framework", "Django Channels", "Node.js", "Express", "REST APIs", "JWT auth", "Tauri desktop apps"],
   },
   {
     group: "Data & AI",

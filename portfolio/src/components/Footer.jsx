@@ -2,7 +2,7 @@ import { profile } from "../data/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line py-8">
+    <footer className="border-t border-line pb-28 pt-8">
       <div className="wrap meta flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {profile.name}. Built with React and Tailwind CSS.{" "}
