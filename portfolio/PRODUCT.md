@@ -36,7 +36,11 @@ Content is maintained by hand in a single data module.
 
 - Static single-page site: hero, work, about, skills, contact, footer, with in-page anchor
   navigation and a light/dark theme toggle (dark by default).
-- Stack: React 19, Vite, Tailwind CSS v4. No WebGL or animation libraries; a single short entrance animation on the hero, disabled under `prefers-reduced-motion`.
+- Stack: React 19, Vite, Tailwind CSS v4. No WebGL or animation libraries. The hero has one short entrance and an SVG drawing that answers the pointer; both respect `prefers-reduced-motion`.
+- The same content is available in two other layers, both generated from `src/data/site.js`:
+  static JSON under `/v1/` (written by a plugin in `vite.config.js`), and SQL tables in an
+  in-browser SQLite database (sql.js, downloaded only when the Data layer is opened).
+  Link to a layer with `?layer=api` or `?layer=data`.
 - No backend, no forms, no analytics.
 - All project and skill content must be consistent with the public repositories at
   github.com/ros4n and must not be embellished.
@@ -66,9 +70,12 @@ Verified from GitHub (github.com/ros4n) on 2026-09-07:
   70B, Llama 3.1 8B, Mixtral 8x7B, Gemma 2 9B), Gemini embeddings, flashcard generation,
   PDF export. React (Vite) + Django 6 + DRF. Demo video on Google Drive.
   Repo: github.com/ros4n/ManageAI
-- **Real-Time-Bidding-System**: auction platform. React 19 + Vite + Tailwind 4 + React
-  Router + Axios front end; Express 5 + PostgreSQL (pg) + JWT + bcrypt API with role-based
-  middleware. Repo: github.com/ros4n/Real-Time-Bidding-System
+- **LiveBid** (checked 2026-12-23; replaces Real-Time-Bidding-System, whose repo now returns
+  404): real-time auctions, built with Prashant Kafle. React 19 + Vite + Tailwind 4; Django 6 +
+  DRF + Channels; SQLAlchemy Core on PostgreSQL. One WebSocket room per auction, and the auction
+  row is locked while a bid is checked. Repo: github.com/ros4n/LiveBid. Deployed at
+  https://live-bid-flax.vercel.app, but its API returned 500 for the auction list on that date,
+  so the site links to source only. Add the live link once it works.
 - **Data-Pipeline**: "Airline Delay Data Pipeline": end-to-end ETL + EDA of US airline
   delay data. Python, pandas, NumPy, seaborn, Jupyter. Feature engineering (total delay,
   on-time flag, severity buckets), cleaned dataset export, six generated charts.
