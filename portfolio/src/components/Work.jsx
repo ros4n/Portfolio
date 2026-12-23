@@ -6,8 +6,9 @@ import LayersFigure from "./LayersFigure";
 import SidesDemo from "./demos/SidesDemo";
 import MemoryDemo from "./demos/MemoryDemo";
 import FolderDemo from "./demos/FolderDemo";
+import ScanDemo from "./demos/ScanDemo";
 
-const DEMOS = { sides: SidesDemo, memory: MemoryDemo, folder: FolderDemo, layers: LayersFigure };
+const DEMOS = { sides: SidesDemo, scan: ScanDemo, memory: MemoryDemo, folder: FolderDemo, layers: LayersFigure };
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
 
@@ -31,17 +32,6 @@ function Links({ p }) {
   );
 }
 
-/** Real captures of the running app. */
-function Shots({ images }) {
-  return (
-    <div className="shots-phones">
-      {images.map((img) => (
-        <img key={img.src} src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
-      ))}
-    </div>
-  );
-}
-
 /** One project, one screen, in its own colour. The next panel slides over it. */
 function Panel({ p }) {
   const ref = useRef(null);
@@ -59,7 +49,7 @@ function Panel({ p }) {
             <Links p={p} />
           </div>
         </div>
-        <div className="panel-show">{Demo ? <Demo /> : <Shots images={p.shots} />}</div>
+        <div className="panel-show"><Demo /></div>
         <ol className="trace" aria-label={`How ${p.name} works`} style={{ "--hops": p.flow.length }}>
           {p.flow.map((step) => (
             <li key={step}>{step}</li>
