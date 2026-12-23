@@ -71,10 +71,7 @@ export const projects = [
     description:
       "Photograph a form or upload a PDF, and Snappy straightens it, reads the text and fills the fields from your saved profile. Clean-up runs on the device, and OCR falls back to the device when the server is unavailable.",
     tech: ["React 19", "TypeScript", "Django REST", "RapidOCR", "OpenCV.js", "PDF.js", "PostgreSQL"],
-    shots: [
-      { src: "/work/snappy-scan.webp", width: 824, height: 1830, alt: "A blank library membership form scanned and cleaned up in Snappy, ready to fill" },
-      { src: "/work/snappy-filled.webp", width: 824, height: 1830, alt: "The same form in Snappy with name, address and contact details filled in" },
-    ],
+    demo: "scan",
     links: [
       { label: "Live", href: "https://documentai-frontend-orpin.vercel.app" },
       { label: "Source", href: "https://github.com/ros4n/DocumentAI" },
