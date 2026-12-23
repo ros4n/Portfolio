@@ -514,7 +514,7 @@ body {
     right: 1.25rem;
     bottom: clamp(1.5rem, 2.6vw, 3rem);
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1024px), (min-width: 560px) and (orientation: landscape) {
     .ascent-stack {
       width: min(58vw, 100svh);
     }
@@ -524,6 +524,55 @@ body {
     .chapter-layer[data-layer="interface"] .ascent-word {
       font-size: min(17.6vw, 42svh);
     }
+  }
+}
+/* Short screens: a small phone, or any phone on its side. */
+@media (max-width: 359px) {
+  .ascent-headline {
+    font-size: 2.25rem;
+  }
+  .ascent-intro .btn {
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+  .ascent-note p:first-child {
+    font-size: 18px;
+    line-height: 25px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .chapter {
+    padding-block: 1rem;
+  }
+  .chapter-open .ascent-headline {
+    font-size: 2.25rem;
+  }
+  .ascent-intro {
+    margin-top: 0.875rem;
+    max-width: 48vw;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .ascent-intro .btn {
+    height: 44px;
+    font-size: 16px;
+  }
+  .ascent-word {
+    font-size: min(22vw, 36svh);
+  }
+  .ascent-note {
+    bottom: 1rem;
+    max-width: 40vw;
+  }
+  .ascent-note p {
+    margin-top: 0;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .ascent-note p + p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 20px;
   }
 }
 /* Laid out flat: the opening with the stack, then each layer on its ground. */
