@@ -7,7 +7,7 @@ See `PRODUCT.md` for product truth and `DESIGN.md` for the visual system.
 
 - React 19 and Vite
 - Tailwind CSS v4 (tokens in `src/index.css`)
-- Geist, Instrument Serif and JetBrains Mono via Fontsource
+- Archivo, Geist and JetBrains Mono via Fontsource
 - lucide-react icons
 
 ## Scripts
@@ -25,10 +25,10 @@ src/
   data/site.js     profile, projects, skills: the only place content is edited
   lib/             the same content as JSON endpoints and as SQL tables
   components/      page sections, the layer switch, and demos/ (project miniatures)
-  figures/         the hero drawing, on the Hairline kernel in vendor/
+  figures/         the LiveBid drawing, on the Hairline kernel in vendor/
   views/           the API and Data layers
-  hooks/           useLayer, useTheme, useScrollSpy
-public/            captures and the social preview image
+  hooks/           useAscent (the opening scene), useStickyTop (stacking panels), useLayer, useTheme, useScrollSpy
+public/            captures, the opening scene's slabs (stack/) and the social preview image
 ```
 
 Deployed on Vercel from this directory; a push to `main` triggers the deploy.
