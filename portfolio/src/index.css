@@ -1,20 +1,19 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Tokens. One ink-tinted neutral ramp (an engineer's notebook at night),
- * three text roles, one ember accent used rarely. Surfaces never carry
- * the accent; it marks links, the active nav item and selection.
+ * Tokens. A neutral ramp for the plain sections, light and dark, and one
+ * sky blue. Scenes and project panels swap in their own set (see Worlds).
  * ------------------------------------------------------------------ */
 :root {
-  --canvas: #0b0d14;
-  --card: #11141c;
-  --raised: #1a1e28;
+  --canvas: #101215;
+  --card: #1b1e23;
+  --raised: #262a31;
   --ink: #eef0f5;
   --soft: #a3a9b8;
   --muted: #7f879b;
   --line: rgb(238 240 245 / 0.09);
-  --accent: #ff9a52;
-  --accent-ink: #1a0d03;
+  --accent: #5cc8f5;
+  --accent-ink: #04141d;
   color-scheme: dark;
 }
 
@@ -27,7 +26,7 @@
     --soft: #4b5565;
     --muted: #667085;
     --line: rgb(17 24 39 / 0.1);
-    --accent: #b8460d;
+    --accent: #0a6690;
     --accent-ink: #ffffff;
     color-scheme: light;
   }
@@ -41,21 +40,21 @@
   --soft: #4b5565;
   --muted: #667085;
   --line: rgb(17 24 39 / 0.1);
-  --accent: #b8460d;
+  --accent: #0a6690;
   --accent-ink: #ffffff;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --canvas: #0b0d14;
-  --card: #11141c;
-  --raised: #1a1e28;
+  --canvas: #101215;
+  --card: #1b1e23;
+  --raised: #262a31;
   --ink: #eef0f5;
   --soft: #a3a9b8;
   --muted: #7f879b;
   --line: rgb(238 240 245 / 0.09);
-  --accent: #ff9a52;
-  --accent-ink: #1a0d03;
+  --accent: #5cc8f5;
+  --accent-ink: #04141d;
   color-scheme: dark;
 }
 
@@ -72,7 +71,7 @@
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: "Archivo Variable", "Geist Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -85,12 +84,13 @@ html {
   -webkit-text-size-adjust: 100%;
   background: var(--canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  scroll-padding-bottom: 88px;
+  overflow-x: clip;
+  scroll-padding-top: 56px;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   min-height: 100svh;
   background: var(--canvas);
   color: var(--ink);
@@ -112,12 +112,12 @@ body {
   border-radius: 4px;
 }
 
-/* Layout container: 1200 cap, 24 to 48 gutters. */
+/* Layout container: 1680 cap, 20 to 64 gutters. */
 .wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1680px;
   margin-inline: auto;
-  padding-inline: clamp(1.5rem, 5vw, 3rem);
+  padding-inline: clamp(1.25rem, 3.4vw, 4rem);
 }
 
 /* Small mono label: sentence case, no tracking. */
@@ -147,10 +147,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding-inline: 20px;
-  border-radius: 10px;
-  font-size: 15px;
+  height: 52px;
+  padding-inline: 24px;
+  border-radius: 8px;
+  font-size: 17px;
   font-weight: 500;
   transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out),
     transform 150ms var(--ease-out);
@@ -161,7 +161,6 @@ body {
 .btn-primary {
   background: var(--ink);
   color: var(--canvas);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 .btn-primary:hover {
   background: var(--accent);
@@ -176,14 +175,430 @@ body {
   background: var(--raised);
 }
 
+.btn-outline {
+  border: 1.5px solid currentColor;
+}
+.btn-outline:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+}
+
 /* Section scaffold */
 .section {
-  border-top: 1px solid var(--line);
-  padding-block: clamp(4rem, 9vw, 8rem);
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+  padding-block: clamp(5rem, 11vw, 11rem);
+}
+
+/* Archivo, wide and heavy: the lettering on a machine, not a magazine. */
+.ascent-headline,
+.ascent-word,
+.panel-name,
+.heading,
+.statement,
+.skill-line,
+.view-title {
+  margin: 0;
+  font-family: var(--font-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ascent-headline,
+.ascent-word,
+.panel-name {
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.ascent-headline {
+  font-size: clamp(2.75rem, min(7.7vw, 15svh), 8.25rem);
+}
+.heading {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.statement {
+  font-size: clamp(1.75rem, 3.9vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: pretty;
+}
+.skill-line {
+  font-size: clamp(1.375rem, 2.5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 /* ------------------------------------------------------------------ *
- * Signature: the trace. A numbered path of hops joined by a hairline.
+ * Worlds. Each scene re-declares the tokens, so everything inside it,
+ * demos included, takes that colour. They hold in both themes.
+ * ------------------------------------------------------------------ */
+.site-nav,
+.site-footer,
+.ascent-stage[data-chapter="1"],
+.chapter-layer[data-layer="data"],
+.panel[data-world="folderpal"] {
+  --canvas: #101215;
+  --card: #1b1e23;
+  --raised: #262a31;
+  --ink: #f4f5f6;
+  --soft: #c0c5cc;
+  --muted: #9ba2ac;
+  --line: rgb(244 245 246 / 0.16);
+  --accent: #5cc8f5;
+  --accent-ink: #04141d;
+  color-scheme: dark;
+}
+.ascent-stage,
+.contact {
+  --canvas: #4fc0f0;
+  --card: #74cff5;
+  --raised: #93dbf8;
+  --ink: #05151e;
+  --soft: #0b2a3a;
+  --muted: #123648;
+  --line: rgb(5 21 30 / 0.3);
+  --accent: #05151e;
+  --accent-ink: #74cff5;
+  color-scheme: light;
+}
+.ascent-stage[data-chapter="2"],
+.chapter-layer[data-layer="api"],
+#skills {
+  --canvas: #a9bac1;
+  --ink: #11181b;
+  --soft: #263236;
+  --muted: #33424a;
+}
+.ascent-stage[data-chapter="3"],
+.chapter-layer[data-layer="interface"] {
+  --canvas: #f0f3f4;
+  --ink: #11181b;
+  --soft: #3c484d;
+  --muted: #56646a;
+}
+.panel[data-world="sides"] {
+  --canvas: #2b33d9;
+  --card: #3a42e6;
+  --raised: #4a52ee;
+  --ink: #ffffff;
+  --soft: #e2e4ff;
+  --muted: #ccd0ff;
+  --line: rgb(255 255 255 / 0.35);
+  --accent: #ffffff;
+  --accent-ink: #2b33d9;
+  color-scheme: dark;
+}
+.panel[data-world="snappy"] {
+  --canvas: #a9e0c3;
+  --card: #c4ecd7;
+  --raised: #d6f3e4;
+  --ink: #0c2017;
+  --soft: #1f3b2e;
+  --muted: #2b4a3b;
+  --line: rgb(12 32 23 / 0.28);
+  --accent: #0c2017;
+  --accent-ink: #a9e0c3;
+  color-scheme: light;
+}
+.panel[data-world="manageai"] {
+  --canvas: #ffcb3d;
+  --card: #fff1c4;
+  --raised: #ffe594;
+  --ink: #1c1503;
+  --soft: #3f3209;
+  --muted: #55450f;
+  --line: rgb(28 21 3 / 0.25);
+  --accent: #0b4f78;
+  --accent-ink: #fff1c4;
+  color-scheme: light;
+}
+.panel[data-world="livebid"] {
+  --canvas: #e4e9eb;
+  --card: #f4f7f8;
+  --raised: #ffffff;
+  --ink: #11181b;
+  --soft: #37444a;
+  --muted: #4f5d64;
+  --line: rgb(17 24 27 / 0.22);
+  --accent: #0a6690;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.site-footer {
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ *
+ * The ascent: the opening scene. A tall track holds a pinned stage, and
+ * scrolling climbs the stack from the database up while the ground goes
+ * from dark to daylight (hooks/useAscent.js).
+ * ------------------------------------------------------------------ */
+.stack {
+  position: relative;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: auto;
+}
+.slab:nth-child(1) { z-index: 3; }
+.slab:nth-child(2) { z-index: 2; }
+.slab:nth-child(3) { z-index: 1; }
+
+/* The same left edge as .wrap, for things placed on the full-width stage. */
+.ascent-stage {
+  --edge: max(clamp(1.25rem, 3.4vw, 4rem), calc((100% - 1680px) / 2 + 4rem));
+  background: var(--canvas);
+  color: var(--ink);
+  overflow: clip;
+}
+.chapter {
+  padding: clamp(1.75rem, 3vw, 3.25rem) var(--edge) clamp(1.5rem, 2.6vw, 3rem);
+  color: var(--ink);
+}
+.ascent-intro {
+  margin-top: clamp(1.25rem, 3vw, 3.5rem);
+  max-width: 33rem;
+  font-size: clamp(1rem, 1.05vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.ascent-word {
+  font-size: 17vw;
+}
+.chapter-layer[data-layer="data"] .ascent-word {
+  color: var(--accent);
+}
+.ascent-note {
+  max-width: 23rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ascent {
+    height: 480vh;
+    height: 480svh;
+  }
+  .ascent-stage {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    height: calc(100svh - 56px);
+    transition: background-color 600ms var(--ease-out);
+  }
+  .ascent-stack {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 106vw;
+    height: 0;
+  }
+  .ascent-stack .slab {
+    inset: 0 auto auto 0;
+    margin: 0;
+    max-width: none;
+    will-change: transform;
+  }
+  .chapter {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    transition: visibility 0s 240ms;
+  }
+  .chapter > * {
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+  }
+  .chapter[data-on="true"] {
+    visibility: visible;
+    transition: none;
+  }
+  .chapter[data-on="true"] > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms 100ms var(--ease-out), transform 700ms 100ms var(--ease-out);
+  }
+  .chapter-open {
+    z-index: 2;
+  }
+  .ascent-word {
+    transform: translateY(8vh);
+    font-size: min(33vw, 40svh);
+    white-space: nowrap;
+  }
+  .chapter-layer[data-layer="interface"] .ascent-word {
+    font-size: 16.5vw;
+  }
+  .ascent-note {
+    position: absolute;
+    z-index: 2;
+    left: var(--edge);
+    right: 1.25rem;
+    bottom: clamp(1.5rem, 2.6vw, 3rem);
+  }
+  @media (min-width: 1024px) {
+    .ascent-stack {
+      width: min(58vw, 100svh);
+    }
+    .ascent-word {
+      font-size: min(27vw, 50svh);
+    }
+    .chapter-layer[data-layer="interface"] .ascent-word {
+      font-size: min(17.6vw, 42svh);
+    }
+  }
+}
+/* Laid out flat: the opening with the stack, then each layer on its ground. */
+@media (prefers-reduced-motion: reduce) {
+  .ascent-stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-layer {
+    order: 2;
+    background: var(--canvas);
+  }
+  .ascent-word {
+    font-size: clamp(3rem, 9vw, 10rem);
+    margin-bottom: 1.5rem;
+  }
+  .ascent-stack {
+    order: 1;
+    width: min(80vw, 640px);
+    aspect-ratio: 1 / 1.1;
+    margin: 0 auto 3rem;
+  }
+  .ascent-stack .slab:nth-child(1) { transform: translateY(-68%); }
+  .ascent-stack .slab:nth-child(3) { transform: translateY(58%); }
+}
+
+/* ------------------------------------------------------------------ *
+ * Project panels: one screen each, stacked like the slabs. The next one
+ * slides over the last (hooks/useStickyTop.js sets --stick).
+ * ------------------------------------------------------------------ */
+.panel {
+  position: sticky;
+  top: var(--stick, 56px);
+  display: grid;
+  min-height: calc(100vh - 56px);
+  min-height: calc(100svh - 56px);
+  overflow: clip;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.panel-grid {
+  display: grid;
+  gap: 36px;
+  align-content: space-between;
+  padding-block: clamp(2.25rem, 4vw, 4.5rem);
+}
+.panel-copy,
+.panel-show {
+  min-width: 0;
+}
+.panel-name {
+  font-size: clamp(3.25rem, min(7.3vw, 16svh), 8.75rem);
+  white-space: nowrap;
+}
+.panel-tagline {
+  margin-top: 0.75em;
+  font-size: clamp(1.375rem, 1.9vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .panel-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: clamp(3rem, 5vw, 7rem);
+    row-gap: 40px;
+    grid-template-rows: 1fr auto;
+  }
+  .panel-show {
+    align-self: center;
+  }
+  .panel .trace {
+    grid-column: 1 / -1;
+  }
+}
+/* The demos are the main thing on a panel, so they grow with it. */
+@media (min-width: 1280px) {
+  .panel .demo,
+  .panel .sides-demo {
+    padding: 40px;
+  }
+  .panel .demo-label { font-size: 17px; line-height: 24px; }
+  .panel .slip { padding: 7px 14px; font-size: 18px; line-height: 26px; }
+  .panel .team { min-height: 320px; }
+  .panel .no-game { min-height: 320px; font-size: 18px; }
+  .panel .team-head { padding: 9px 14px; font-size: 17px; line-height: 24px; }
+  .panel .sides-check { font-size: 17px; }
+  .panel .field { height: 60px; font-size: 20px; }
+  .panel .try { font-size: 16px; }
+  .panel .memory,
+  .panel .rule { padding-block: 15px; font-size: 18px; line-height: 26px; }
+  .panel .memory-score { font-size: 16px; }
+  .panel .layer-row { padding-block: 13px; font-size: 17px; }
+}
+.others {
+  position: relative;
+  padding-block: clamp(5rem, 9vw, 9rem);
+  background: var(--canvas);
+}
+
+.contact {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 6vw, 7rem);
+  background: var(--canvas);
+  color: var(--ink);
+}
+.contact-row {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(2.5rem, 7vw, 8rem);
+}
+.contact-stack {
+  width: min(92vw, 520px);
+  aspect-ratio: 1.6;
+  margin: 3rem auto 0;
+}
+.contact-stack .slab:nth-child(1) { transform: translateY(-20%); }
+.contact-stack .slab:nth-child(3) { transform: translateY(17%); }
+@media (min-width: 1024px) {
+  .contact-stack {
+    position: absolute;
+    right: 3vw;
+    bottom: -5vw;
+    width: min(40vw, 860px);
+    margin: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * The trace. A numbered path of hops joined by a hairline.
  * ------------------------------------------------------------------ */
 .trace {
   list-style: none;
@@ -199,8 +614,9 @@ body {
   grid-template-columns: 28px 1fr;
   column-gap: 12px;
   padding-bottom: 16px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 22px;
+  text-wrap: balance;
   color: var(--soft);
 }
 .trace > li:last-child {
@@ -245,21 +661,21 @@ body {
 
 /* Beside a wide capture the trace lies flat: hops run left to right. */
 @media (min-width: 1024px) {
-  .trace-row {
+  .trace {
     display: grid;
     grid-template-columns: repeat(var(--hops), 1fr);
     column-gap: 24px;
   }
-  .trace-row > li {
+  .trace > li {
     grid-template-columns: 1fr;
     align-content: start;
     row-gap: 16px;
     padding-bottom: 0;
   }
-  .trace-row > li::before {
+  .trace > li::before {
     margin-top: 0;
   }
-  .trace-row > li::after {
+  .trace > li::after {
     left: 28px;
     right: -24px;
     top: 13.5px;
@@ -273,48 +689,37 @@ body {
  * Captures of the running apps.
  * ------------------------------------------------------------------ */
 .shots-phones {
-  overflow: hidden;
-  border-radius: 12px;
   display: flex;
   justify-content: center;
-  gap: clamp(16px, 4vw, 40px);
-  aspect-ratio: 1440 / 860;
-  padding: clamp(20px, 4vw, 40px) 24px 0;
-  background: #d9e6df;
+  gap: clamp(14px, 2vw, 36px);
 }
 .shots-phones img {
   display: block;
+  width: min(46%, 34svh);
+  min-width: 0;
   height: auto;
-  width: min(42%, 232px);
-  align-self: flex-start;
-  border-radius: 20px;
-  border: 5px solid #1c1a17;
+  border: 7px solid #0c2017;
+  border-radius: clamp(22px, 2.2vw, 36px);
+}
+.shots-phones img:nth-child(2) {
+  margin-top: clamp(20px, 3vw, 56px);
 }
 
 /* ------------------------------------------------------------------ *
  * Layers of the site: the switch, and the API and data views.
  * ------------------------------------------------------------------ */
 .layer-switch {
-  position: fixed;
-  z-index: 40;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--canvas));
-  border-radius: 12px;
-  background: var(--card);
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--raised);
   font-size: 14px;
   white-space: nowrap;
-  view-transition-name: layer-switch;
 }
 .layer-switch button {
-  min-height: 40px;
-  padding-inline: 14px;
-  border-radius: 8px;
+  min-height: 32px;
+  padding-inline: 12px;
+  border-radius: 6px;
   color: var(--soft);
   cursor: pointer;
   transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
@@ -339,14 +744,15 @@ body {
 [data-travel="up"]::view-transition-new(root) { animation-name: climb-in; }
 
 .view {
-  min-height: calc(100svh - 4rem);
+  min-height: calc(100svh - 56px);
   padding-block: clamp(3rem, 7vw, 6rem);
 }
 .view-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
 }
 .view-lead {
   margin-top: 16px;
@@ -604,7 +1010,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * The hero drawing. Hairline reads these; its one highlight is the accent.
+ * The LiveBid drawing. Hairline reads these; its one highlight is the accent.
  * ------------------------------------------------------------------ */
 .layers-figure {
   --hairline-plate: var(--canvas);
@@ -641,7 +1047,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Hero entrance: one short fade and rise, small stagger. Nothing loops.
+ * One short fade and rise, used by the Sides demo. Nothing loops.
  * ------------------------------------------------------------------ */
 @keyframes rise {
   from {
@@ -653,16 +1059,11 @@ body {
     transform: none;
   }
 }
-.enter {
-  animation: rise 480ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .enter,
   .slip-in {
     animation: none;
   }

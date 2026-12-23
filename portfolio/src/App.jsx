@@ -6,7 +6,6 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import LayerSwitch from "./components/LayerSwitch";
 import { useLayer } from "./hooks/useLayer";
 import { useTheme } from "./hooks/useTheme";
 
@@ -33,7 +32,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Nav theme={theme} onToggleTheme={toggle} layer={layer} />
+      <Nav theme={theme} onToggleTheme={toggle} layer={layer} onLayer={go} />
       <main>
         {layer === "interface" ? (
           <>
@@ -47,8 +46,7 @@ export default function App() {
           <Suspense fallback={<div className="view" />}>{layer === "api" ? <ApiView /> : <DataView />}</Suspense>
         )}
       </main>
-      <Footer />
-      <LayerSwitch layer={layer} onChange={go} />
+      <Footer layer={layer} onLayer={go} />
     </div>
   );
 }

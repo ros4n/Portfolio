@@ -27,6 +27,15 @@ export const about = [
   "I'm looking for internships or a junior full-stack role where I can keep shipping and learn from people who've done it longer.",
 ];
 
+// One LiveBid bid, down the stack and back. `layer` indexes `layers` below.
+export const journey = [
+  { layer: 0, text: "Someone places a bid" },
+  { layer: 1, text: "The auction's WebSocket room checks who is bidding" },
+  { layer: 2, text: "Postgres locks the auction row and records the bid" },
+  { layer: 1, text: "The room broadcasts the new price" },
+  { layer: 0, text: "Everyone watching sees it" },
+];
+
 // Ordered most-substantial first. `featured` projects get more room in the layout.
 export const projects = [
   {
@@ -63,8 +72,8 @@ export const projects = [
       "Photograph a form or upload a PDF, and Snappy straightens it, reads the text and fills the fields from your saved profile. Clean-up runs on the device, and OCR falls back to the device when the server is unavailable.",
     tech: ["React 19", "TypeScript", "Django REST", "RapidOCR", "OpenCV.js", "PDF.js", "PostgreSQL"],
     shots: [
-      { src: "/work/snappy-scan.webp", width: 640, height: 1376, alt: "Snappy's scan screen, with camera, image and PDF options" },
-      { src: "/work/snappy-form.webp", width: 640, height: 1376, alt: "A scanned membership form in Snappy, ready to extract text or fill" },
+      { src: "/work/snappy-scan.webp", width: 824, height: 1830, alt: "A blank library membership form scanned and cleaned up in Snappy, ready to fill" },
+      { src: "/work/snappy-filled.webp", width: 824, height: 1830, alt: "The same form in Snappy with name, address and contact details filled in" },
     ],
     links: [
       { label: "Live", href: "https://documentai-frontend-orpin.vercel.app" },
@@ -111,7 +120,9 @@ export const projects = [
   },
   {
     name: "LiveBid",
-    featured: false,
+    featured: true,
+    flow: journey.map((step) => step.text),
+    demo: "layers",
     tagline: "Live auctions, built with Prashant Kafle.",
     description:
       "Each auction has its own WebSocket room, so a new bid reaches everyone watching. The server locks the auction row while it checks a bid against the current price, the clock and the bidder's balance.",
@@ -144,21 +155,15 @@ export const projects = [
   },
 ];
 
-// One LiveBid bid, down the stack and back. `layer` indexes `layers` below.
-export const journey = [
-  { layer: 0, text: "Someone places a bid" },
-  { layer: 1, text: "The auction's WebSocket room checks who is bidding" },
-  { layer: 2, text: "Postgres locks the auction row and records the bid" },
-  { layer: 1, text: "The room broadcasts the new price" },
-  { layer: 0, text: "Everyone watching sees it" },
-];
-
 // What each layer of the stack is built with, and which projects use it.
 // Every entry is taken from the project descriptions above.
 export const layers = [
-  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, LiveBid and Todo" },
-  { name: "API", stack: "Django REST, Channels, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo and Sides" },
-  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, LiveBid and Snappy" },
+  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, LiveBid and Todo",
+    note: "In Sides, drag a player between teams and everyone watching sees the board move." },
+  { name: "API", stack: "Django REST, Channels, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo and Sides",
+    note: "In LiveBid, each auction has its own WebSocket room, so a new bid reaches everyone watching." },
+  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, LiveBid and Snappy",
+    note: "In Sides, Postgres row-level security decides who can see a game, not the interface." },
 ];
 
 // Grouped, no ratings.

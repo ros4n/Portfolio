@@ -36,7 +36,7 @@ Content is maintained by hand in a single data module.
 
 - Static single-page site: hero, work, about, skills, contact, footer, with in-page anchor
   navigation and a light/dark theme toggle (dark by default).
-- Stack: React 19, Vite, Tailwind CSS v4. No WebGL or animation libraries. The hero has one short entrance and an SVG drawing that answers the pointer; both respect `prefers-reduced-motion`.
+- Stack: React 19, Vite, Tailwind CSS v4. No WebGL or animation libraries. The hero is a scroll-driven scene of three image layers, and the LiveBid panel has an SVG drawing that answers the pointer; both respect `prefers-reduced-motion`.
 - The same content is available in two other layers, both generated from `src/data/site.js`:
   static JSON under `/v1/` (written by a plugin in `vite.config.js`), and SQL tables in an
   in-browser SQLite database (sql.js, downloaded only when the Data layer is opened).
@@ -51,7 +51,7 @@ Content is maintained by hand in a single data module.
 - Role: full-stack developer and Computer Engineering student.
 - Voice: plain, precise, understated. No hype, no invented seniority, no filler
   ("building the future", "3 AM debugging", "quantum computing").
-- Visual direction: an engineer's notebook at night. Ink-tinted neutrals, one ember accent used rarely, serif headlines, numbered "how it works" traces for featured projects. See `DESIGN.md`.
+- Visual direction: a machine you can open. Full-screen scenes, each in its own colour, wide heavy type, numbered "how it works" traces for featured projects. See `DESIGN.md`.
 
 ## Evidence on Hand
 
