@@ -17,7 +17,7 @@ export default function ThemeToggle({ theme, onToggle }) {
       onClick={onToggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-raised hover:text-ink"
+      className="grid h-9 w-9 place-items-center rounded-lg theme-toggle"
     >
       <svg
         viewBox="0 0 24 24"

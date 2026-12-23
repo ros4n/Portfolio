@@ -242,8 +242,6 @@ body {
  * Worlds. Each scene re-declares the tokens, so everything inside it,
  * demos included, takes that colour. They hold in both themes.
  * ------------------------------------------------------------------ */
-.site-nav,
-.site-footer,
 .ascent-stage[data-chapter="1"],
 .chapter-layer[data-layer="data"],
 .panel[data-world="folderpal"] {
@@ -259,7 +257,8 @@ body {
   color-scheme: dark;
 }
 .ascent-stage,
-.contact {
+.contact,
+.site-footer[data-layer="interface"] {
   --canvas: #4fc0f0;
   --card: #74cff5;
   --raised: #93dbf8;
@@ -341,11 +340,68 @@ body {
   z-index: 40;
   background: var(--canvas);
   color: var(--ink);
+  transition: background-color var(--fade, 200ms) var(--ease-out);
+}
+/* The header changes ground as you scroll, so it marks things with ink, which
+   is readable on every one of them, and leaves the accent out. */
+.site-nav :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--ink);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 24px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nav-link {
+  padding-block: 4px;
+  font-weight: 500;
+  color: var(--soft);
+  box-shadow: inset 0 0 0 var(--ink);
+  transition: color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.nav-link:hover {
+  color: var(--ink);
+}
+.nav-link[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+.theme-toggle {
+  color: var(--soft);
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+.theme-toggle:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
 }
 .site-footer {
   position: relative;
   background: var(--canvas);
   color: var(--ink);
+}
+.footer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--soft);
+}
+@media (min-width: 1024px) {
+  .footer-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -588,6 +644,10 @@ body {
 .contact-stack .slab:nth-child(1) { transform: translateY(-20%); }
 .contact-stack .slab:nth-child(3) { transform: translateY(17%); }
 @media (min-width: 1024px) {
+  /* With the header and the footer (81px) it fills the window, so the page ends on one ground. */
+  .contact {
+    min-height: calc(100svh - 56px - 81px);
+  }
   .contact-stack {
     position: absolute;
     right: 3vw;
@@ -712,7 +772,7 @@ body {
   display: inline-flex;
   padding: 3px;
   border-radius: 8px;
-  background: var(--raised);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   font-size: 14px;
   white-space: nowrap;
 }
@@ -728,8 +788,8 @@ body {
   color: var(--ink);
 }
 .layer-switch button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--canvas);
 }
 .site-nav {
   view-transition-name: site-nav;
