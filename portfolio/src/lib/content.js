@@ -21,7 +21,6 @@ export const endpoints = {
   "/v1/profile.json": {
     name: profile.name,
     role: profile.role,
-    looking_for: profile.lookingFor,
     email: profile.email,
     github: profile.github,
     about,
@@ -38,8 +37,8 @@ const plain = (tech) => tech.replace(/ \d+$/, "");
 /** Tables for the in-browser database: columns, then rows. */
 export const tables = {
   profile: {
-    columns: ["name", "role", "looking_for", "email"],
-    rows: [[profile.name, profile.role, profile.lookingFor, profile.email]],
+    columns: ["name", "role", "email"],
+    rows: [[profile.name, profile.role, profile.email]],
   },
   projects: {
     columns: ["id", "name", "tagline", "live_url", "source_url"],

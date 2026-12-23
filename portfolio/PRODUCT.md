@@ -8,9 +8,8 @@ web
 
 ## Users
 
-Primary: technical recruiters, hiring managers, and potential collaborators evaluating
-Roshan Poudel for internships, junior full-stack roles, or project work. They arrive from a
-GitHub profile, a job application, or a referral, usually skim on desktop, and want to
+Primary: developers, potential collaborators, and anyone curious about Roshan Poudel's
+work. They arrive from a GitHub profile, a shared link, or a referral, usually skim on desktop, and want to
 answer one question quickly: can this person build and ship real software end to end?
 
 ## Product Purpose

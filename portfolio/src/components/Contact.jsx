@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-        <h2 className="ascent-headline">Open to internships and junior <span className="whitespace-nowrap">full-stack</span> roles</h2>
+        <h2 className="ascent-headline">Get in touch</h2>
         <div className="contact-row">
           <p className="max-w-[36ch] text-[20px] leading-[30px] text-soft">
             Happy to talk about any of the projects above. Email is the fastest way to reach me.

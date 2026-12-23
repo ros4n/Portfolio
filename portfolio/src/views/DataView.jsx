@@ -15,8 +15,8 @@ const QUESTIONS = [
     sql: "SELECT name, live_url\nFROM projects\nWHERE live_url IS NOT NULL;",
   },
   {
-    ask: "Is Roshan available?",
-    sql: "SELECT name, looking_for, email\nFROM profile;",
+    ask: "How do I reach Roshan?",
+    sql: "SELECT name, email\nFROM profile;",
   },
 ];
 
