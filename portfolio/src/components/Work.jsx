@@ -1,14 +1,19 @@
+import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/site";
+import { useStickyTop } from "../hooks/useStickyTop";
+import LayersFigure from "./LayersFigure";
 import SidesDemo from "./demos/SidesDemo";
 import MemoryDemo from "./demos/MemoryDemo";
 import FolderDemo from "./demos/FolderDemo";
 
-const DEMOS = { sides: SidesDemo, memory: MemoryDemo, folder: FolderDemo };
+const DEMOS = { sides: SidesDemo, memory: MemoryDemo, folder: FolderDemo, layers: LayersFigure };
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
 
 function Links({ p }) {
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+    <div className="flex flex-wrap gap-3">
       {p.links.map((l) => (
         <a
           key={l.href}
@@ -16,27 +21,17 @@ function Links({ p }) {
           target="_blank"
           rel="noreferrer noopener"
           aria-label={`${p.name}: ${l.label}`}
-          className="link inline-flex min-h-6 items-center gap-1"
+          className={`btn ${l.label === "Live" ? "btn-primary" : "btn-outline"}`}
         >
           {l.label}
-          <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+          <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>
       ))}
     </div>
   );
 }
 
-function Trace({ p }) {
-  return (
-    <ol className="trace trace-row" aria-label={`How ${p.name} works`} style={{ "--hops": p.flow.length }}>
-      {p.flow.map((step) => (
-        <li key={step}>{step}</li>
-      ))}
-    </ol>
-  );
-}
-
-/** Real captures of the running app. Phone screens stand side by side, cropped by the panel. */
+/** Real captures of the running app. */
 function Shots({ images }) {
   return (
     <div className="shots-phones">
@@ -47,42 +42,29 @@ function Shots({ images }) {
   );
 }
 
-function Featured({ p }) {
+/** One project, one screen, in its own colour. The next panel slides over it. */
+function Panel({ p }) {
+  const ref = useRef(null);
+  useStickyTop(ref);
   const Demo = DEMOS[p.demo];
   return (
-    <article className="grid gap-10 border-t border-line py-12 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-x-16 lg:py-20">
-      <div>
-        <h3 className="font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em]">{p.name}</h3>
-        <p className="mt-2 text-[18px] leading-[28px] text-ink">{p.tagline}</p>
-        <p className="mt-4 max-w-[56ch] text-[16px] leading-[26px] text-soft">{p.description}</p>
-        <p className="mt-4 max-w-[56ch] text-[14px] leading-[22px] text-muted">{p.tech.join(", ")}</p>
-        <div className="mt-6">
-          <Links p={p} />
+    <article ref={ref} className="panel" data-world={p.name.toLowerCase()}>
+      <div className="wrap panel-grid">
+        <div className="panel-copy">
+          <h3 className="panel-name">{p.name}</h3>
+          <p className="panel-tagline">{p.tagline}</p>
+          <p className="mt-5 max-w-[52ch] text-[17px] leading-[27px] text-soft">{p.description}</p>
+          <p className="mt-4 max-w-[52ch] text-[15px] leading-[23px] text-muted">{p.tech.join(", ")}</p>
+          <div className="mt-7">
+            <Links p={p} />
+          </div>
         </div>
-      </div>
-
-      {/* Something to try where the idea fits on a page; captures of the app where it doesn't. */}
-      {Demo ? <Demo /> : <Shots images={p.shots} />}
-      <div className="lg:col-span-2">
-        <Trace p={p} />
-      </div>
-    </article>
-  );
-}
-
-function Compact({ p }) {
-  return (
-    <article className="grid gap-4 border-t border-line py-8 md:grid-cols-[1fr_1.35fr] md:gap-16">
-      <div>
-        <h3 className="text-[18px] font-medium leading-[28px]">{p.name}</h3>
-        <p className="mt-1 text-[15px] leading-[24px] text-soft">{p.tagline}</p>
-      </div>
-      <div>
-        <p className="max-w-[60ch] text-[15px] leading-[24px] text-soft">{p.description}</p>
-        <p className="mt-3 text-[14px] leading-[22px] text-muted">{p.tech.join(", ")}</p>
-        <div className="mt-4">
-          <Links p={p} />
-        </div>
+        <div className="panel-show">{Demo ? <Demo /> : <Shots images={p.shots} />}</div>
+        <ol className="trace" aria-label={`How ${p.name} works`} style={{ "--hops": p.flow.length }}>
+          {p.flow.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
       </div>
     </article>
   );
@@ -90,12 +72,23 @@ function Compact({ p }) {
 
 export default function Work() {
   return (
-    <section id="work" className="section">
-      <div className="wrap">
-        <h2 className="mb-10 font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.02em]">
-          Selected work
-        </h2>
-        {projects.map((p) => (p.featured ? <Featured key={p.name} p={p} /> : <Compact key={p.name} p={p} />))}
+    <section id="work" aria-label="Selected work">
+      <h2 className="sr-only">Selected work</h2>
+      {featured.map((p) => (
+        <Panel key={p.name} p={p} />
+      ))}
+      <div className="others">
+        <div className="wrap grid gap-14 md:grid-cols-2 md:gap-20">
+          {others.map((p) => (
+            <article key={p.name}>
+              <h3 className="heading">{p.name}</h3>
+              <p className="mt-3 text-[20px] leading-[28px]">{p.tagline}</p>
+              <p className="mt-4 max-w-[56ch] text-[17px] leading-[27px] text-soft">{p.description}</p>
+              <p className="mb-6 mt-4 text-[15px] leading-[23px] text-muted">{p.tech.join(", ")}</p>
+              <Links p={p} />
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

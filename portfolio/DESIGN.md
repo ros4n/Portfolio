@@ -1,15 +1,16 @@
 # Design
 
-Direction: an engineer's notebook at night. Product truth lives in `PRODUCT.md`.
+Direction: a machine you can open. Product truth lives in `PRODUCT.md`.
 
-- **Character**: exact, workmanlike, a little warm.
-- **Palette**: one ink-tinted neutral ramp (dark default, light via toggle or OS), three text roles (`ink`, `soft`, `muted`), one ember accent used for selection, hover on the primary button, the chosen layer in the hero drawing and the last hop of each trace. No gradients, glows or shadows.
-- **Type**: Instrument Serif for large headlines only, Geist for the interface, JetBrains Mono for trace numbers and the footer. Weights 400 and 500. Sentence case throughout.
-- **Signature**: the numbered trace, a path of hops joined by a hairline, under each featured project, flat on desktop and upright on phones. Steps come from `flow` in `src/data/site.js` and restate the project descriptions.
-- **Moments**: the hero drawing (`src/figures/layers.js`, on the MIT-licensed Hairline kernel in `src/vendor`), the bid that travels through it ("Follow a bid"), and the project demos below. Everything else is quiet.
-- **Demos** (`src/components/demos`): each is a working miniature of one real mechanism: Sides syncs a team board and hides it from uninvited viewers, ManageAI ranks memories by cosine similarity, FolderPal checks a filename and proposes a fix. They run in the browser with sample data, and any simplification is stated on the page. All work by touch and keyboard.
-- **Captures**: only screenshots of the real product, never mockups. Used where the idea does not fit in a demo (Snappy).
-- **Layers of the site**: the switch docked at the bottom shows the same content as a page, as JSON or as SQL tables. Going deeper slides the page up. This is the headline made literal, so it stays the largest idea on the site.
-- **Motion**: one short fade and rise on the hero at load. The hero drawing moves only in answer to the pointer, touch or keyboard. Hover is a colour change, press is a 0.98 scale. Everything respects `prefers-reduced-motion`.
-- **Spacing**: 4px grid, 1200px container, sections separated by hairlines.
-- **Removed**: WebGL backdrop, intro loader, custom cursor, marquee, film grain, scroll bar, smooth-scroll and scroll-trigger libraries.
+- **Character**: direct, physical, confident. One idea per screen, set big.
+- **Idea**: the headline, "I build web apps from the database up", runs the page. The opening climbs a stack of slabs from Data to API to Interface while the ground goes from dark to daylight, and the projects stack over one another the same way.
+- **Colour**: full-screen fields, each with its own token set (see Worlds in `src/index.css`). Sky blue opens and closes the site. Sides is blue, Snappy mint, ManageAI yellow, FolderPal graphite, LiveBid pale steel. Worlds hold in both themes; the theme toggle changes the plain sections and the JSON and SQL views. No gradients, glows or shadows.
+- **Type**: Archivo, wide and heavy, for display; Geist for the interface; JetBrains Mono for numbers and code. Sentence case throughout.
+- **Opening scene** (`src/components/Hero.jsx`, `src/hooks/useAscent.js`): scroll-driven, transforms only, no animation library. The slabs are three transparent images in `public/stack`, rendered from a small three.js scene: an app window for Interface, a `{ }` hub with requests and responses for API, a database and its table for Data.
+- **Panels** (`src/components/Work.jsx`, `src/hooks/useStickyTop.js`): one project per screen, held while the next slides over it. A panel taller than the window scrolls to its end first.
+- **Trace**: the numbered path of hops under each project, from `flow` in `src/data/site.js`.
+- **Demos** (`src/components/demos`): each is a working miniature of one real mechanism: Sides syncs a team board and hides it from uninvited viewers, ManageAI ranks memories by cosine similarity, FolderPal checks a filename and proposes a fix. LiveBid uses the layer drawing, where you can follow a bid. They run in the browser with sample data, and any simplification is stated on the page. All work by touch and keyboard.
+- **Captures**: only screenshots of the real product, never mockups. The slabs are the one illustration and never stand in for a product.
+- **Layers of the site**: the Page, JSON, SQL switch (header on desktop, footer on small screens) shows the same content in three forms.
+- **Motion**: the opening scene and the stacking panels follow the scroll. With `prefers-reduced-motion` the opening is laid out flat with nothing driven.
+- **Spacing**: 4px grid, 1680px container.
