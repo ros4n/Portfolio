@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { nav, profile } from "../data/site";
+import { useGround } from "../hooks/useGround";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import LayerSwitch from "./LayerSwitch";
 import ThemeToggle from "./ThemeToggle";
@@ -6,12 +8,14 @@ import ThemeToggle from "./ThemeToggle";
 const IDS = nav.map((item) => item.id);
 
 export default function Nav({ theme, onToggleTheme, layer, onLayer }) {
+  const bar = useRef(null);
+  useGround(bar, layer, theme);
   const active = useScrollSpy(IDS, layer === "interface");
 
   return (
-    <header className="site-nav">
+    <header ref={bar} className="site-nav">
       <div className="wrap flex h-14 items-center justify-between gap-3">
-        <a href="#top" className="whitespace-nowrap text-[17px] font-semibold text-ink">
+        <a href="#top" className="wordmark">
           <span className="sm:hidden">{profile.name.split(" ")[0]}</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
@@ -22,9 +26,7 @@ export default function Nav({ theme, onToggleTheme, layer, onLayer }) {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={active === item.id ? "true" : undefined}
-                className={`transition-colors duration-150 ${item.id === "work" ? "max-[359px]:hidden" : ""} ${
-                  active === item.id ? "text-accent" : "text-soft hover:text-ink"
-                }`}
+                className={`nav-link ${item.id === "work" ? "max-[359px]:hidden" : ""}`}
               >
                 {item.label}
               </a>
