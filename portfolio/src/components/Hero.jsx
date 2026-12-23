@@ -1,34 +1,43 @@
-import { profile } from "../data/site";
-import LayersFigure from "./LayersFigure";
+import { useRef } from "react";
+import { layers, profile } from "../data/site";
+import { useAscent } from "../hooks/useAscent";
+import Stack from "./Stack";
+
+// The headline goes from the database up, so the chapters do too.
+const CHAPTERS = [...layers].reverse();
 
 export default function Hero() {
-  return (
-    <section
-      id="top"
-      className="wrap grid items-center gap-12 py-12 lg:min-h-[min(calc(100svh-4rem),820px)] lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-10"
-    >
-      <div>
-        <h1
-          className="enter font-serif text-[clamp(3rem,6.8vw,5.5rem)] font-normal leading-[1.02] tracking-[-0.03em] text-ink text-balance"
-          style={{ "--i": 0 }}
-        >
-          {profile.statement}
-        </h1>
-        <p className="enter mt-6 max-w-[34rem] text-[18px] leading-[28px] text-soft" style={{ "--i": 1 }}>
-          {profile.supporting}
-        </p>
-        <div className="enter mt-8 flex flex-wrap gap-3" style={{ "--i": 2 }}>
-          <a href="#work" className="btn btn-primary">
-            See the work
-          </a>
-          <a href={`mailto:${profile.email}`} className="btn btn-secondary">
-            Email me
-          </a>
-        </div>
-      </div>
+  const track = useRef(null);
+  const stack = useRef(null);
+  const chapter = useAscent(track, stack);
 
-      <div className="enter" style={{ "--i": 3 }}>
-        <LayersFigure />
+  return (
+    <section id="top" ref={track} className="ascent">
+      <div className="ascent-stage" data-chapter={chapter}>
+        <div className="chapter chapter-open" data-on={chapter === 0}>
+          <h1 className="ascent-headline">{profile.statement}</h1>
+          <div className="ascent-intro">
+            <p>{profile.supporting}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#work" className="btn btn-primary">
+                See the work
+              </a>
+              <a href={`mailto:${profile.email}`} className="btn btn-secondary">
+                Email me
+              </a>
+            </div>
+          </div>
+        </div>
+        {CHAPTERS.map((layer, i) => (
+          <div key={layer.name} className="chapter chapter-layer" data-layer={layer.name.toLowerCase()} data-on={chapter === i + 1}>
+            <h2 className="ascent-word">{layer.name}</h2>
+            <div className="ascent-note">
+              <p className="text-[20px] font-medium leading-[28px] text-ink">{layer.note}</p>
+              <p className="mt-3 text-[16px] leading-[24px] text-soft">{layer.stack}</p>
+            </div>
+          </div>
+        ))}
+        <Stack ref={stack} className="ascent-stack" />
       </div>
     </section>
   );
