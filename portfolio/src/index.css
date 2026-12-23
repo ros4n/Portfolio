@@ -746,26 +746,6 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Captures of the running apps.
- * ------------------------------------------------------------------ */
-.shots-phones {
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 2vw, 36px);
-}
-.shots-phones img {
-  display: block;
-  width: min(46%, 34svh);
-  min-width: 0;
-  height: auto;
-  border: 7px solid #0c2017;
-  border-radius: clamp(22px, 2.2vw, 36px);
-}
-.shots-phones img:nth-child(2) {
-  margin-top: clamp(20px, 3vw, 56px);
-}
-
-/* ------------------------------------------------------------------ *
  * Layers of the site: the switch, and the API and data views.
  * ------------------------------------------------------------------ */
 .layer-switch {
@@ -1067,6 +1047,115 @@ body {
   width: 18px;
   height: 18px;
   accent-color: var(--blue);
+}
+
+/* Snappy: a photographed form that is straightened, then filled. */
+.scan {
+  display: grid;
+  gap: 20px;
+  margin-top: 8px;
+}
+@media (min-width: 560px) {
+  .scan {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  .scan-foot {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+.scan-desk {
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.scan-paper {
+  width: 100%;
+  padding: 16px 18px 18px;
+  background: #ffffff;
+  color: #14211b;
+  transition: transform 600ms var(--ease-out), filter 600ms var(--ease-out);
+}
+.scan-paper[data-stage="photo"] {
+  transform: perspective(700px) rotateX(16deg) rotateZ(-6deg) scale(0.86);
+  filter: brightness(0.74) contrast(0.8) sepia(0.25);
+}
+.scan-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.scan-line {
+  margin-top: 8px;
+}
+.scan-line dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: #46574e;
+}
+.scan-line dd {
+  height: 25px;
+  padding-inline: 6px;
+  border: 1px solid transparent;
+  border-bottom-color: #14211b;
+  font-size: 15px;
+  line-height: 23px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background-color 300ms 300ms var(--ease-out), border-color 300ms 300ms var(--ease-out);
+}
+.scan-paper:not([data-stage="photo"]) dd {
+  border-color: #0e7a65;
+  background: #e2f0eb;
+}
+.scan-line dd span {
+  display: block;
+  font-weight: 500;
+  animation: rise 320ms var(--ease-out) both;
+}
+.scan-profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+@media (min-width: 560px) {
+  .scan-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.scan-profile label span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+.panel .scan-profile .field {
+  height: 42px;
+  padding-inline: 12px;
+  font-size: 16px;
+}
+.scan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.scan-foot .btn {
+  height: 46px;
+  padding-inline: 20px;
+  font-size: 16px;
+}
+.scan-foot p {
+  flex: 1 1 220px;
+  min-height: 22px;
 }
 
 /* ------------------------------------------------------------------ *
