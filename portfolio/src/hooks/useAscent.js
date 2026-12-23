@@ -15,7 +15,12 @@ const WIDE = [
   { at: 1, x: 0.54, y: 0.62, gap: 0.085, focus: 1, scale: 0.94 },
 ];
 const NARROW = WIDE.map((k, i) => ({ ...k, x: 0.5, y: i < 2 ? 0.9 : 0.45, gap: k.gap === 0.85 ? 1.35 : k.gap }));
+// A phone on its side: text on the left, the slabs kept to the right of it.
+const SHORT = WIDE.map((k, i) => ({ ...k, x: i < 2 ? 0.77 : 0.72, y: i < 2 ? 0.86 : 0.62 }));
 const CLOSED = 0.085;
+// Keep in step with the same queries in index.css.
+const BESIDE = "(min-width: 1024px), (min-width: 560px) and (orientation: landscape)";
+const LOW = "(max-height: 500px) and (orientation: landscape)";
 const STARTS = [0.13, 0.44, 0.68];
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -40,6 +45,8 @@ export function useAscent(track, stack) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const slabs = [...stack.current.children];
     const stage = stack.current.parentElement;
+    const intro = stage.querySelector(".ascent-intro");
+    const beside = window.matchMedia(BESIDE), low = window.matchMedia(LOW);
     let shown = null, open = 0, last = 0, frame = 0;
 
     const progress = () => {
@@ -56,8 +63,15 @@ export function useAscent(track, stack) {
       if (Math.abs(target - shown) < 0.0004) shown = target;
       if (open > 0.998) open = 1;
 
-      const pose = poseAt(stage.clientWidth < 1024 ? NARROW : WIDE, shown);
       const width = stack.current.clientWidth;
+      let poses = low.matches ? SHORT : WIDE;
+      if (!beside.matches) {
+        // Under the opening text, however many lines it takes on this screen.
+        const { gap, scale } = NARROW[0];
+        const clear = (intro.offsetTop + intro.offsetHeight + 16 + width * scale * (gap + 0.26)) / stage.clientHeight;
+        poses = NARROW.map((k, i) => (i < 2 ? { ...k, y: Math.max(k.y, clear) } : k));
+      }
+      const pose = poseAt(poses, shown);
       const gap = (CLOSED + (pose.gap - CLOSED) * open) * width * pose.scale;
       const x = pose.x * stage.clientWidth, y = pose.y * stage.clientHeight;
       slabs.forEach((slab, i) => {
