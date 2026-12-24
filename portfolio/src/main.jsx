@@ -4,6 +4,7 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "./index.css";
+import "./lib/season";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(

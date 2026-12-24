@@ -15,3 +15,4 @@ Direction: a machine you can open. Product truth lives in `PRODUCT.md`.
 - **Layers of the site**: the Page, JSON, SQL switch (header on desktop, footer on small screens) shows the same content in three forms.
 - **Motion**: the opening scene and the stacking panels follow the scroll. With `prefers-reduced-motion` the opening is laid out flat with nothing driven.
 - **Spacing**: 4px grid, 1680px container.
+- **Christmas**: from 1 December to 6 January (`src/lib/season.js`) pine replaces the sky blue, the slabs in `public/stack/christmas` carry a tree, presents, lights and a snowman, and snow falls in the opening and contact scenes. The header, or the footer on phones, has a switch for the snow, and reduced motion turns it off. Add `?season=christmas` or `?season=off` to preview either look. The project panels do not change.

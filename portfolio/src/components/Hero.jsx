@@ -1,12 +1,13 @@
 import { useRef } from "react";
 import { layers, profile } from "../data/site";
 import { useAscent } from "../hooks/useAscent";
+import Snow from "./Snow";
 import Stack from "./Stack";
 
 // The headline goes from the database up, so the chapters do too.
 const CHAPTERS = [...layers].reverse();
 
-export default function Hero() {
+export default function Hero({ snowing }) {
   const track = useRef(null);
   const stack = useRef(null);
   const chapter = useAscent(track, stack);
@@ -38,6 +39,7 @@ export default function Hero() {
           </div>
         ))}
         <Stack ref={stack} className="ascent-stack" />
+        {snowing && <Snow />}
       </div>
     </section>
   );
