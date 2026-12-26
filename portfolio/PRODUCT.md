@@ -64,6 +64,12 @@ Verified from GitHub (github.com/ros4n) on 2026-09-07:
   React 19 + TypeScript + Vite + Tailwind 4 + Radix + PDF.js + Tesseract.js + OpenCV.js;
   Django 6 + DRF; RapidOCR (ONNX Runtime) + PyMuPDF; PostgreSQL. Vercel + Render.
   Live: https://documentai-frontend-orpin.vercel.app · Repo: github.com/ros4n/DocumentAI
+- **Habit Watch** (checked 2026-12-26): webcam app that notices nail biting, hair pulling and brow
+  pulling. Desktop app in Python with PySide6 and MediaPipe; hair model trained in PyTorch on public
+  Kaggle data; browser version in plain JavaScript with ONNX Runtime. The 91% figure is pulls of 3+
+  seconds at the standard setting, on 4 people kept out of training, with 48 false warnings an hour
+  because they touch their hair all the time. Keep the note about false warnings next to it. The nail
+  model used research-only photos. Live: https://habit-watch-demo.vercel.app · Repo: github.com/ros4n/habit-watch
 - **Mailroom** (checked 2026-12-26): all Gmail accounts in one inbox, running on the user's own
   computer. React 19 + Vite; Node 24 + Express 5; Node's built-in SQLite with full-text search;
   IMAP (ImapFlow) and SMTP (Nodemailer); app password or Google OAuth sign-in. No hosted version
@@ -79,7 +85,7 @@ Verified from GitHub (github.com/ros4n) on 2026-09-07:
   DRF + Channels; SQLAlchemy Core on PostgreSQL. One WebSocket room per auction, and the auction
   row is locked while a bid is checked. Repo: github.com/ros4n/LiveBid. Deployed at
   https://live-bid-flax.vercel.app, but its API returned 500 for the auction list on that date,
-  so the site links to source only. Add the live link once it works.
+  and again on 2026-12-26, so the site links to source only. Add the live link once it works.
 - **Data-Pipeline**: "Airline Delay Data Pipeline": end-to-end ETL + EDA of US airline
   delay data. Python, pandas, NumPy, seaborn, Jupyter. Feature engineering (total delay,
   on-time flag, severity buckets), cleaned dataset export, six generated charts.

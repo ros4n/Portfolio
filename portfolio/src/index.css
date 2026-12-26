@@ -309,6 +309,18 @@ body {
   --accent-ink: #a9e0c3;
   color-scheme: light;
 }
+.panel[data-world="habit watch"] {
+  --canvas: #a3154c;
+  --card: #b3295d;
+  --raised: #c03d6e;
+  --ink: #ffffff;
+  --soft: #fbe3eb;
+  --muted: #f6cddb;
+  --line: rgb(255 255 255 / 0.32);
+  --accent: #ffffff;
+  --accent-ink: #a3154c;
+  color-scheme: dark;
+}
 .panel[data-world="mailroom"] {
   --canvas: #17474f;
   --card: #205761;
@@ -639,6 +651,10 @@ body {
   font-size: clamp(3.25rem, min(7.3vw, 16svh), 8.75rem);
   white-space: nowrap;
 }
+/* Two words, so it takes two lines where one would not fit. */
+.panel[data-world="habit watch"] .panel-name {
+  white-space: normal;
+}
 .panel-tagline {
   margin-top: 0.75em;
   font-size: clamp(1.375rem, 1.9vw, 2.125rem);
@@ -678,6 +694,9 @@ body {
   .panel .rule { padding-block: 15px; font-size: 18px; line-height: 26px; }
   .panel .memory-score { font-size: 16px; }
   .panel .layer-row { padding-block: 13px; font-size: 17px; }
+  .panel .habit-spots button { min-height: 44px; font-size: 17px; }
+  .panel .habit-check,
+  .panel .habit-status { font-size: 17px; line-height: 24px; }
   .panel .mail-tabs button { min-height: 48px; font-size: 16px; }
   .panel .mail-list { min-height: 324px; }
   .panel .mail-row { min-height: 54px; font-size: 17px; }
@@ -1237,6 +1256,145 @@ body {
 }
 .mail-copy:hover {
   border-color: var(--print);
+}
+
+/* Habit Watch: the app's own pale blue and its three habit colours. */
+.habit-demo {
+  color-scheme: light;
+  --print: #17324d;
+  --print-soft: #48617a;
+  padding: clamp(12px, 1.4vw, 20px);
+  border-radius: 12px;
+  background: #f7fafd;
+  color: var(--print);
+}
+.habit-demo :focus-visible {
+  outline-color: var(--print);
+}
+.habit-demo [data-habit="nails"] { --habit: #b3134f; }
+.habit-demo [data-habit="brows"] { --habit: #237a61; }
+.habit-demo [data-habit="hair"] { --habit: #1f5fc4; }
+.habit-stage {
+  position: relative;
+  overflow: clip;
+  border-radius: 8px;
+  background: #dce8f0;
+}
+.habit-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.habit-lines {
+  fill: none;
+  stroke: var(--print);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.habit-zone {
+  fill: transparent;
+  stroke: var(--habit);
+  stroke-width: 0.024;
+  stroke-dasharray: 0.07 0.06;
+}
+.habit-zone[data-on="true"] {
+  stroke-width: 0.05;
+  stroke-dasharray: none;
+}
+ellipse.habit-zone[data-on="true"] {
+  fill: color-mix(in srgb, var(--habit) 22%, transparent);
+}
+.habit-hand {
+  cursor: grab;
+  touch-action: none;
+}
+.habit-hand:active {
+  cursor: grabbing;
+}
+.habit-hand :is(polyline, polygon, path) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.habit-hand .habit-ink { stroke: var(--print); stroke-width: 0.23; }
+.habit-hand .habit-skin { stroke: #ffffff; stroke-width: 0.17; }
+.habit-hand .habit-palm { fill: #ffffff; stroke: #ffffff; stroke-width: 0.17; }
+.habit-hand .habit-palm-edge { stroke: var(--print); stroke-width: 0.23; }
+.habit-hand .habit-arm { stroke: var(--print); stroke-width: 0.5; }
+.habit-hand .habit-arm-in { stroke: #ffffff; stroke-width: 0.44; }
+.habit-hand .habit-cup { fill: #ffd98a; stroke: var(--print); stroke-width: 0.035; }
+.habit-tip {
+  fill: var(--habit, #9fb6c7);
+}
+.habit-warning {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 18px;
+  background: var(--habit);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.habit-wait {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: var(--habit, transparent);
+  transform-origin: left;
+}
+.habit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 14px;
+}
+.habit-spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.habit-spots button {
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  background: #dce8f0;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+.habit-spots button:hover {
+  background: #c5d8e5;
+}
+.habit-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.habit-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--print);
+}
+.habit-status {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.habit-note {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--print-soft);
 }
 
 /* Snappy: a photographed form that is straightened, then filled. */

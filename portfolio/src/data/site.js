@@ -76,6 +76,26 @@ export const projects = [
     ],
   },
   {
+    name: "Habit Watch",
+    flow: [
+      "MediaPipe finds your face and hands in the webcam picture",
+      "Fingertips are checked against your mouth, brows and hair",
+      "A small network reads the last two seconds of movement",
+      "A timer waits until the hand has stayed there",
+      "It tells you to put your hand down",
+    ],
+    featured: true,
+    tagline: "Notices nail biting and hair pulling.",
+    description:
+      "Watches your webcam and tells you when your hand settles at your mouth, brows or hair. I trained the hair pulling model on public recordings. On people it had never seen, it caught 91% of pulls of three seconds or more, but scratching or fixing your hair can still set it off. The video stays on your device.",
+    tech: ["Python", "PyTorch", "MediaPipe", "PySide6", "JavaScript", "ONNX Runtime"],
+    demo: "habit",
+    links: [
+      { label: "Live", href: "https://habit-watch-demo.vercel.app" },
+      { label: "Source", href: "https://github.com/ros4n/habit-watch" },
+    ],
+  },
+  {
     name: "Mailroom",
     flow: [
       "Gmail pushes new mail over IMAP",
@@ -200,6 +220,8 @@ export const skills = [
       "Supabase",
       "RAG / vector search",
       "Groq & Gemini APIs",
+      "PyTorch",
+      "MediaPipe",
       "OCR (Tesseract, RapidOCR)",
       "pandas / seaborn",
     ],
