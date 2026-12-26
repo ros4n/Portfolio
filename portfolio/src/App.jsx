@@ -7,7 +7,6 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { useLayer } from "./hooks/useLayer";
-import { useSnow } from "./hooks/useSnow";
 import { useTheme } from "./hooks/useTheme";
 
 const ApiView = lazy(() => import("./views/ApiView"));
@@ -16,7 +15,6 @@ const DataView = lazy(() => import("./views/DataView"));
 export default function App() {
   const { theme, toggle } = useTheme();
   const { layer, go } = useLayer();
-  const snow = useSnow();
 
   // In-page links lead to sections of the interface, whichever layer is showing.
   const onAnchor = (e) => {
@@ -34,21 +32,21 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Nav theme={theme} onToggleTheme={toggle} layer={layer} onLayer={go} snow={snow} />
+      <Nav theme={theme} onToggleTheme={toggle} layer={layer} onLayer={go} />
       <main>
         {layer === "interface" ? (
           <>
-            <Hero snowing={snow.falling} />
+            <Hero />
             <Work />
             <About />
             <Skills />
-            <Contact snowing={snow.falling} />
+            <Contact />
           </>
         ) : (
           <Suspense fallback={<div className="view" />}>{layer === "api" ? <ApiView /> : <DataView />}</Suspense>
         )}
       </main>
-      <Footer layer={layer} onLayer={go} snow={snow} />
+      <Footer layer={layer} onLayer={go} />
     </div>
   );
 }

@@ -309,6 +309,18 @@ body {
   --accent-ink: #a9e0c3;
   color-scheme: light;
 }
+.panel[data-world="mailroom"] {
+  --canvas: #17474f;
+  --card: #205761;
+  --raised: #2a6772;
+  --ink: #ffffff;
+  --soft: #d5e5e8;
+  --muted: #b9d1d6;
+  --line: rgb(255 255 255 / 0.3);
+  --accent: #ffffff;
+  --accent-ink: #17474f;
+  color-scheme: dark;
+}
 .panel[data-world="manageai"] {
   --canvas: #ffcb3d;
   --card: #fff1c4;
@@ -332,73 +344,6 @@ body {
   --accent: #0a6690;
   --accent-ink: #ffffff;
   color-scheme: light;
-}
-
-/* ------------------------------------------------------------------ *
- * Christmas (src/lib/season.js). Sky blue gives way to pine, and the climb
- * goes from a winter night, through frost, to snow. The project panels keep
- * their own colours.
- * ------------------------------------------------------------------ */
-:root[data-season="christmas"] {
-  --accent: #ff858c;
-  --accent-ink: #26070a;
-}
-@media (prefers-color-scheme: light) {
-  :root[data-season="christmas"]:not([data-theme="dark"]) {
-    --accent: #b0202e;
-    --accent-ink: #ffffff;
-  }
-}
-:root[data-season="christmas"][data-theme="light"] {
-  --accent: #b0202e;
-  --accent-ink: #ffffff;
-}
-[data-season="christmas"] :is(.ascent-stage, .contact, .site-footer[data-layer="interface"]) {
-  --canvas: #0f4a36;
-  --card: #1a5c45;
-  --raised: #256d54;
-  --ink: #f8fcfa;
-  --soft: #d6e8df;
-  --muted: #b9d3c7;
-  --line: rgb(248 252 250 / 0.28);
-  --accent: #f8fcfa;
-  --accent-ink: #0f4a36;
-  color-scheme: dark;
-}
-[data-season="christmas"] :is(.ascent-stage[data-chapter="1"], .chapter-layer[data-layer="data"]) {
-  --canvas: #0a1613;
-  --soft: #bccdc5;
-  --accent: #ee4a57;
-}
-[data-season="christmas"] :is(.ascent-stage[data-chapter="2"], .chapter-layer[data-layer="api"], #skills) {
-  --canvas: #a9c4ba;
-  --ink: #0c1c16;
-  --soft: #21382f;
-  --muted: #2c463b;
-}
-[data-season="christmas"] :is(.ascent-stage[data-chapter="3"], .chapter-layer[data-layer="interface"]) {
-  --canvas: #f3f7f5;
-  --ink: #0c1c16;
-  --soft: #38493f;
-  --muted: #52645b;
-}
-.snow {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-/* In the contact scene the snow falls behind the words and the slabs. */
-.contact .snow {
-  z-index: 0;
-}
-.contact .snow ~ * {
-  z-index: 1;
-}
-.contact .snow + .wrap {
-  position: relative;
 }
 
 .site-nav {
@@ -733,6 +678,10 @@ body {
   .panel .rule { padding-block: 15px; font-size: 18px; line-height: 26px; }
   .panel .memory-score { font-size: 16px; }
   .panel .layer-row { padding-block: 13px; font-size: 17px; }
+  .panel .mail-tabs button { min-height: 48px; font-size: 16px; }
+  .panel .mail-list { min-height: 324px; }
+  .panel .mail-row { min-height: 54px; font-size: 17px; }
+  .panel .mail-open { min-height: 128px; font-size: 18px; line-height: 26px; }
 }
 .others {
   position: relative;
@@ -1163,6 +1112,131 @@ body {
   width: 18px;
   height: 18px;
   accent-color: var(--blue);
+}
+
+/* Mailroom: the frame takes the colour of the account you are in. It keeps its
+   own white sheet; --tone is set by the demo. */
+.mail-demo {
+  color-scheme: light;
+  --print: #1b2426;
+  --print-soft: #526064;
+  padding: clamp(10px, 1.2vw, 18px);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--tone) 18%, #f7f9f9);
+  color: var(--print);
+  transition: background-color 240ms var(--ease-out);
+}
+.mail-demo :focus-visible {
+  outline-color: var(--tone);
+  outline-offset: 1px;
+}
+.mail-tabs {
+  display: flex;
+}
+.mail-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: clamp(8px, 1.2vw, 18px);
+  border-radius: 10px 10px 0 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.mail-tabs button[aria-pressed="true"] {
+  background: #ffffff;
+  font-weight: 600;
+}
+.mail-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--tone);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+@media (max-width: 479px) {
+  .mail-tabs button { font-size: 14px; }
+  .mail-mark { display: none; }
+}
+.mail-sheet {
+  padding: 8px;
+  border-radius: 0 10px 10px 10px;
+  background: #ffffff;
+}
+.mail-list {
+  min-height: 288px;
+}
+.mail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.mail-row b {
+  font-weight: 600;
+  color: color-mix(in oklab, var(--tone) 90%, #000000);
+}
+@media (max-width: 479px) {
+  .mail-list { min-height: 336px; }
+  .mail-row { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; min-height: 56px; }
+}
+.mail-row:hover {
+  background: color-mix(in oklab, var(--tone) 6%, #ffffff);
+}
+.mail-row[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--tone) 14%, #ffffff);
+}
+.mail-open {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 158px;
+  margin-top: 8px;
+  padding: 16px 14px 8px;
+  border-top: 1px solid #dde2e3;
+  font-size: 16px;
+  line-height: 24px;
+}
+.mail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--print-soft);
+}
+.mail-foot p b {
+  font-weight: 600;
+  color: var(--tone);
+  overflow-wrap: anywhere;
+}
+.mail-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid #8a979b;
+  border-radius: 8px;
+  color: var(--print);
+  cursor: pointer;
+}
+.mail-copy:hover {
+  border-color: var(--print);
 }
 
 /* Snappy: a photographed form that is straightened, then filled. */

@@ -76,6 +76,25 @@ export const projects = [
     ],
   },
   {
+    name: "Mailroom",
+    flow: [
+      "Gmail pushes new mail over IMAP",
+      "SQLite on your computer stores and indexes it",
+      "Scripts, forms and tracking pixels are removed",
+      "Every account shows in one inbox",
+      "Your reply goes out from the address the mail came to",
+    ],
+    featured: true,
+    tagline: "Every Gmail account, one inbox.",
+    description:
+      "A mail app that runs on your own computer and talks to Gmail directly, with no server in between. Each account is a tab, and the window takes that account's colour, so you always know which address you are replying from. It also has undo send, send later, snooze and instant search.",
+    tech: ["React 19", "Node.js", "Express", "SQLite", "IMAP", "SMTP", "OAuth"],
+    demo: "mail",
+    links: [
+      { label: "Source", href: "https://github.com/ros4n/mailroom" },
+    ],
+  },
+  {
     name: "ManageAI",
     flow: [
       "You send a message",
@@ -153,7 +172,7 @@ export const projects = [
 // What each layer of the stack is built with, and which projects use it.
 // Every entry is taken from the project descriptions above.
 export const layers = [
-  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, ManageAI, LiveBid and Todo",
+  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, Mailroom, ManageAI, LiveBid and Todo",
     note: "In Sides, drag a player between teams and everyone watching sees the board move." },
   { name: "API", stack: "Django REST, Channels, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo and Sides",
     note: "In LiveBid, each auction has its own WebSocket room, so a new bid reaches everyone watching." },

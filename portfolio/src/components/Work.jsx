@@ -4,11 +4,12 @@ import { projects } from "../data/site";
 import { useStickyTop } from "../hooks/useStickyTop";
 import LayersFigure from "./LayersFigure";
 import SidesDemo from "./demos/SidesDemo";
+import MailDemo from "./demos/MailDemo";
 import MemoryDemo from "./demos/MemoryDemo";
 import FolderDemo from "./demos/FolderDemo";
 import ScanDemo from "./demos/ScanDemo";
 
-const DEMOS = { sides: SidesDemo, scan: ScanDemo, memory: MemoryDemo, folder: FolderDemo, layers: LayersFigure };
+const DEMOS = { sides: SidesDemo, scan: ScanDemo, mail: MailDemo, memory: MemoryDemo, folder: FolderDemo, layers: LayersFigure };
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
 

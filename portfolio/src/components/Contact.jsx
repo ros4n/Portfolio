@@ -1,12 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data/site";
-import Snow from "./Snow";
 import Stack from "./Stack";
 
-export default function Contact({ snowing }) {
+export default function Contact() {
   return (
     <section id="contact" className="contact">
-      {snowing && <Snow />}
       <div className="wrap">
         <h2 className="ascent-headline">Get in touch</h2>
         <div className="contact-row">

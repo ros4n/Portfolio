@@ -3,12 +3,11 @@ import { nav, profile } from "../data/site";
 import { useGround } from "../hooks/useGround";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import LayerSwitch from "./LayerSwitch";
-import SnowToggle from "./SnowToggle";
 import ThemeToggle from "./ThemeToggle";
 
 const IDS = nav.map((item) => item.id);
 
-export default function Nav({ theme, onToggleTheme, layer, onLayer, snow }) {
+export default function Nav({ theme, onToggleTheme, layer, onLayer }) {
   const bar = useRef(null);
   useGround(bar, layer, theme);
   const active = useScrollSpy(IDS, layer === "interface");
@@ -36,12 +35,7 @@ export default function Nav({ theme, onToggleTheme, layer, onLayer, snow }) {
           <div className="max-lg:hidden">
             <LayerSwitch layer={layer} onChange={onLayer} />
           </div>
-          <div className="flex items-center gap-1">
-            <div className="max-sm:hidden">
-              <SnowToggle snow={snow} />
-            </div>
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          </div>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
       </div>
     </header>

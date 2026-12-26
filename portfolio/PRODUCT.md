@@ -64,6 +64,11 @@ Verified from GitHub (github.com/ros4n) on 2026-09-07:
   React 19 + TypeScript + Vite + Tailwind 4 + Radix + PDF.js + Tesseract.js + OpenCV.js;
   Django 6 + DRF; RapidOCR (ONNX Runtime) + PyMuPDF; PostgreSQL. Vercel + Render.
   Live: https://documentai-frontend-orpin.vercel.app · Repo: github.com/ros4n/DocumentAI
+- **Mailroom** (checked 2026-12-26): all Gmail accounts in one inbox, running on the user's own
+  computer. React 19 + Vite; Node 24 + Express 5; Node's built-in SQLite with full-text search;
+  IMAP (ImapFlow) and SMTP (Nodemailer); app password or Google OAuth sign-in. No hosted version
+  by design, so the site links to source only. The Today, Waiting and New senders lists were not
+  in the public repo on that date, so the site leaves them out. Repo: github.com/ros4n/mailroom
 - **ManageAI**: AI chat with persistent memory: every exchange embedded into Postgres +
   pgvector, retrieved by cosine similarity as RAG context. Multi-model via Groq (Llama 3.3
   70B, Llama 3.1 8B, Mixtral 8x7B, Gemma 2 9B), Gemini embeddings, flashcard generation,
