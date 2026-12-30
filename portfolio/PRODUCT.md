@@ -75,6 +75,12 @@ Verified from GitHub (github.com/ros4n) on 2026-09-07:
   IMAP (ImapFlow) and SMTP (Nodemailer); app password or Google OAuth sign-in. No hosted version
   by design, so the site links to source only. The Today, Waiting and New senders lists were not
   in the public repo on that date, so the site leaves them out. Repo: github.com/ros4n/mailroom
+- **AnalyzeAI** (checked 2026-12-30): sales reports for small shops from a CSV. A team project with
+  Prashant Kafle, Santosh Khadka and Sushil Bhatta; always credit them. React 19 + FastAPI + LangGraph,
+  six agents, OpenAI, Postgres + pgvector, PDF by WeasyPrint. Figures are calculated by ordinary code,
+  and no report is made when the total does not match the file. Roshan's part, from the git history:
+  the report, file chat, sign-in and API keys, cancelling a run, deployment and the current design.
+  Live: https://multiagent-analyst.vercel.app · Repo: github.com/prashant7738/multiagent-analyst
 - **ManageAI**: AI chat with persistent memory: every exchange embedded into Postgres +
   pgvector, retrieved by cosine similarity as RAG context. Multi-model via Groq (Llama 3.3
   70B, Llama 3.1 8B, Mixtral 8x7B, Gemma 2 9B), Gemini embeddings, flashcard generation,

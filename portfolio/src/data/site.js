@@ -56,6 +56,26 @@ export const projects = [
     ],
   },
   {
+    name: "AnalyzeAI",
+    flow: [
+      "Upload a CSV from a till or spreadsheet",
+      "An agent works out which column is the date, the amount and the item",
+      "Plain code adds up the sales, with no AI in the sums",
+      "The total is added again from the original file",
+      "Only if both agree is a PDF report written",
+    ],
+    featured: true,
+    tagline: "Sales reports that check themselves.",
+    description:
+      "Shops upload a sales file and get a clear report, then ask questions about it in chat. Six agents share the work, and a report is only made if its total matches the file. Built with Prashant Kafle, Santosh Khadka and Sushil Bhatta. My part includes the report, the file chat, sign-in, deployment and the current design.",
+    tech: ["React 19", "FastAPI", "LangGraph", "OpenAI", "pandas", "Postgres + pgvector", "WeasyPrint"],
+    demo: "bill",
+    links: [
+      { label: "Live", href: "https://multiagent-analyst.vercel.app" },
+      { label: "Source", href: "https://github.com/prashant7738/multiagent-analyst" },
+    ],
+  },
+  {
     name: "Snappy",
     flow: [
       "Camera shot or PDF",
@@ -192,11 +212,11 @@ export const projects = [
 // What each layer of the stack is built with, and which projects use it.
 // Every entry is taken from the project descriptions above.
 export const layers = [
-  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, Snappy, Mailroom, ManageAI, LiveBid and Todo",
+  { name: "Interface", stack: "React, Next.js, TypeScript, Tailwind", used: "Sides, AnalyzeAI, Snappy, Mailroom, ManageAI, LiveBid and Todo",
     note: "In Sides, drag a player between teams and everyone watching sees the board move." },
-  { name: "API", stack: "Django REST, Channels, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo and Sides",
+  { name: "API", stack: "Django REST, Channels, FastAPI, Edge Functions", used: "Snappy, ManageAI, LiveBid, Todo, AnalyzeAI and Sides",
     note: "In LiveBid, each auction has its own WebSocket room, so a new bid reaches everyone watching." },
-  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, ManageAI, LiveBid and Snappy",
+  { name: "Data", stack: "PostgreSQL, pgvector, row-level security", used: "Sides, AnalyzeAI, ManageAI, LiveBid and Snappy",
     note: "In Sides, Postgres row-level security decides who can see a game, not the interface." },
 ];
 
@@ -209,7 +229,7 @@ export const skills = [
   },
   {
     group: "Backend",
-    items: ["Django REST Framework", "Django Channels", "Node.js", "Express", "REST APIs", "JWT auth", "Tauri desktop apps"],
+    items: ["Django REST Framework", "Django Channels", "FastAPI", "Node.js", "Express", "REST APIs", "JWT auth", "Tauri desktop apps"],
   },
   {
     group: "Data & AI",
@@ -219,7 +239,8 @@ export const skills = [
       "pgvector",
       "Supabase",
       "RAG / vector search",
-      "Groq & Gemini APIs",
+      "LangGraph",
+      "OpenAI, Groq & Gemini APIs",
       "PyTorch",
       "MediaPipe",
       "OCR (Tesseract, RapidOCR)",
