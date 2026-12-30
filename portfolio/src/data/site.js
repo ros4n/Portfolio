@@ -11,6 +11,7 @@ export const profile = {
     "I'm Roshan, a full-stack developer and Computer Engineering student. I work mostly in React, Django and PostgreSQL, and the code for every project here is public.",
   email: "roshanp2196@gmail.com",
   github: "https://github.com/ros4n",
+  cv: "/Roshan_Poudel_CV.pdf",
 };
 
 export const nav = [

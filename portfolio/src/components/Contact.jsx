@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { profile } from "../data/site";
 import Stack from "./Stack";
 
@@ -18,6 +18,10 @@ export default function Contact() {
             <a href={profile.github} target="_blank" rel="noreferrer noopener" className="btn btn-secondary">
               GitHub
               <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+            <a href={profile.cv} download className="btn btn-secondary">
+              Download CV
+              <Download size={18} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
         </div>

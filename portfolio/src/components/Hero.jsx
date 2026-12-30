@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Download } from "lucide-react";
 import { layers, profile } from "../data/site";
 import { useAscent } from "../hooks/useAscent";
 import Stack from "./Stack";
@@ -24,6 +25,10 @@ export default function Hero() {
               </a>
               <a href={`mailto:${profile.email}`} className="btn btn-secondary">
                 Email me
+              </a>
+              <a href={profile.cv} download className="btn btn-secondary">
+                Download CV
+                <Download size={18} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
           </div>
